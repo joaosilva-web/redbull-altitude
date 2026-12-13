@@ -83,7 +83,7 @@ src/
 O formulário valida o e-mail, mas não envia nem guarda nada (e diz isso na tela): é um conceito. A agenda fica em
 `src/data/eventos.ts`; os atletas em `src/data/atletas.ts`; as edições da lata em `src/data/rotulos.ts` (artes em
 `public/img/rotulos/`). Atletas: 9 nomes da página oficial de atletas da Red Bull Brasil, com link para o perfil e
-fotos em `public/img/atletas/` (miniaturas de 192 px ampliadas; troque por versões maiores e licenciadas antes de
+fotos em `public/img/atletas/` (miniaturas de 192 px ampliadas 4x com Real-ESRGAN; troque por originais licenciados antes de
 qualquer uso público). No anel, a foto toma a cor do cartão e volta à cor natural no cartão da frente e no hover.
 
 ## Deploy

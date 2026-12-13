@@ -1,12 +1,14 @@
 /* Atletas do anel: nomes, esportes e perfis da página oficial de atletas da Red Bull Brasil
    (redbull.com/br-pt/athletes, conferida em 13.12.2026). Fotos fornecidas pelo autor do conceito (public/img/atletas/,
-   miniaturas de 192 px ampliadas para 448 px): troque por versões maiores e licenciadas antes de qualquer uso público.
+   miniaturas de 192 px ampliadas 4x com Real-ESRGAN, 15% de Lanczos e grão leve): troque por originais licenciados
+   antes de qualquer uso público. Neymar Jr: perfil indicado pelo autor (redbull.com/br-pt/athlete/neymar-...).
    Sem foto, a placa mostra a arte de cor com o número. */
 export type Atleta = { esporte: string; nome: string; cor: string; foto?: string; href?: string };
 
 const PERFIL = 'https://www.redbull.com/br-pt/athlete/';
 
 export const ATLETAS: Atleta[] = [
+  { esporte: 'Futebol', nome: 'Neymar Jr', foto: '/img/atletas/neymar.webp', cor: '#2F6BFF', href: PERFIL + 'neymar-da-silva-santos-j%C3%BAnior' },
   { esporte: 'Skate', nome: 'Leticia Bufoni', foto: '/img/atletas/leticia-bufoni.webp', cor: '#D2003C', href: PERFIL + 'leticia-bufoni' },
   { esporte: 'Surfe', nome: 'João Chianca', foto: '/img/atletas/joao-chianca.webp', cor: '#0B2A6F', href: PERFIL + 'joao-vitor-chianca' },
   { esporte: 'MTB', nome: 'Henrique Avancini', foto: '/img/atletas/henrique-avancini.webp', cor: '#5B4500', href: PERFIL + 'henrique-avancini' },
