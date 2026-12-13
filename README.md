@@ -76,14 +76,14 @@ src/
 - [x] Forma (12 000 → 9 000 m): seção fixada de 320vh; as partículas formam a asa, o sol e o número 39 (M4)
 - [x] Atletas (8 000 m): anel 3D de cartões que gira por arrasto, botões, teclado e scroll (M5), com inclinação (M6)
 - [x] Telemetria (4 000 m): odômetros que rolam ao entrar na tela (M8), com os dados oficiais do Red Bull Stratos
-- [x] Eventos (1 000 m, zona sol): filtro por esporte e lista com prévia que segue o cursor (M12), com eventos provisórios
+- [x] Eventos (1 000 m, zona sol): filtro por esporte e lista com prévia que segue o cursor (M12), com 8 eventos reais (páginas oficiais da Red Bull, conferidos em 13.12.2026)
 - [x] Produto (500 m): lata 3D com as artes oficiais, disco em parábola, setas, seletor de 10 edições e onda de cor (M13)
 - [x] Pouso (0 m, zona impacto): palavra mega, inscrição com validação acessível e a linha do chão
 
 O formulário valida o e-mail, mas não envia nem guarda nada (e diz isso na tela): é um conceito. A agenda fica em
 `src/data/eventos.ts`; os atletas em `src/data/atletas.ts`; as edições da lata em `src/data/rotulos.ts` (artes em
-`public/img/rotulos/`). Nomes e fotos dos atletas ficam em `src/data/atletas.ts`
-(placeholders: troque pelos dados oficiais, com direito de imagem). 
+`public/img/rotulos/`). Atletas: 9 nomes da página oficial de atletas da Red Bull Brasil, com link para o perfil e
+sem foto (para usar foto, só com direito de imagem).
 
 ## Deploy
 
@@ -91,7 +91,9 @@ Vercel, ligado a este repositório: cada push em `main` publica em produção (h
 
 ## Conteúdo provisório
 
-Cidades dos arcos do globo, atletas, eventos, links sociais e o crédito do rodapé são exemplos: troque pelos dados oficiais.
+Cidades dos arcos do globo e links sociais são exemplos: troque pelos dados oficiais. Atletas e eventos vêm das páginas
+oficiais da Red Bull (fonte e data de conferência no topo de `src/data/atletas.ts` e `src/data/eventos.ts`); eventos
+mudam de status rápido, então confira antes de apresentar.
 
 Vídeo da seção Asas (`public/video/asas.mp4`, capa `asas-capa.jpg`): montagem de produto da página oficial do Red Bull
 Energy Drink (redbull.com/br-pt), recomprimida sem som (1280 px, H.264). Material da Red Bull, usado só neste conceito

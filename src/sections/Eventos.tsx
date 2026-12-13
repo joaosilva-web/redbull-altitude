@@ -4,7 +4,7 @@ import { SeletorEsporte } from '../components/SeletorEsporte';
 import { CATEGORIAS, EVENTOS } from '../data/eventos';
 
 /* 1 000 m · Eventos (zona sol: o sol aparece e os componentes se recolorem sozinhos). Filtro por esporte e lista com
-   prévia que segue o cursor (M12). Eventos provisórios até a agenda oficial. */
+   prévia que segue o cursor (M12). Eventos das páginas oficiais da Red Bull (fonte e data em src/data/eventos.ts). */
 export function Eventos() {
   const [filtro, setFiltro] = useState('todos');
   const eventos = EVENTOS.map((e) => ({ ...e, oculto: filtro !== 'todos' && e.categoria !== filtro }));

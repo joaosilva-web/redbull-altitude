@@ -33,3 +33,12 @@
 /* A margem negativa do palco colapsa com a da seção, que também sobe 40vh: ela deixa passar os cliques, o conteúdo não. */
 .ov main > .ov-nuvens { pointer-events: none; }
 .ov main > .ov-nuvens .grade { pointer-events: auto; }
+/* A palavra "Asas" maior que o mega padrão: o tamanho segue a largura da coluna (cqi), então preenche a coluna
+   inteira em qualquer tela sem invadir o texto ao lado (vídeo e recorte acompanham pela medição). */
+.ov-asas__palavra { container-type: inline-size; }
+.ov-asas__palavra .video-tipografia { font-size: 48cqi; }
+
+/* Eventos reais: datas com intervalo pedem coluna maior, e nomes longos quebram em vez de serem cortados */
+.lista-eventos__linha { grid-template-columns: 10rem minmax(0, 1fr) 9rem 9rem 24px; }
+.lista-eventos__nome { white-space: normal; text-wrap: balance; }
+@media (max-width: 860px) { .lista-eventos__linha { grid-template-columns: minmax(0, 1fr) 24px; } }

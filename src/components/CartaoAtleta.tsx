@@ -25,6 +25,7 @@ export function CartaoAtleta({ atleta, numero }: { atleta: Atleta; numero: numbe
     <a
       className={'cartao-atleta' + (atleta.foto ? ' tem-foto' : '')}
       href={atleta.href || '#z-atletas'}
+      {...(atleta.href?.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
       style={estilo}
       onPointerMove={inclinar}
       onPointerLeave={soltar}

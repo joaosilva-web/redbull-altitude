@@ -44,6 +44,7 @@ export function ListaEventos({ eventos, id }: { eventos: (Evento & { oculto?: bo
             <a
               className="lista-eventos__linha"
               href={e.href || '#z-eventos'}
+              {...(e.href?.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
               onPointerEnter={() => { if (ponteiroFino) { setAtual(e); setVisivel(true); } }}
             >
               <span className="t-hud">{e.data}</span>
@@ -58,7 +59,7 @@ export function ListaEventos({ eventos, id }: { eventos: (Evento & { oculto?: bo
       <div className={'lista-eventos__previa' + (visivel ? ' is-visivel' : '')} ref={previa} aria-hidden="true">
         <span className="t-hud">{atual?.esporte}</span>
         <strong className="t-h3">{atual?.nome}</strong>
-        <span className="t-hud">Imagem do evento</span>
+        <span className="t-hud">{atual?.status}</span>
       </div>
     </>
   );
