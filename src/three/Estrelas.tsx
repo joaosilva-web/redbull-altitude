@@ -87,6 +87,7 @@ export default function EstrelasCanvas() {
     <Canvas
       flat
       linear
+      legacy /* cores em hex sem conversão, como no design system (Three r149) */
       dpr={[1, 2]}
       frameloop={reduzido() ? 'demand' : 'always'}
       gl={{ antialias: false, alpha: true, powerPreference: 'low-power' }}

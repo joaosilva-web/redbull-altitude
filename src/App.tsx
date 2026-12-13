@@ -6,6 +6,7 @@ import { useMotorScroll } from './hooks/useMotorScroll';
 import { useReveal } from './hooks/useReveal';
 import { suportaWebGL } from './lib/movimento';
 import { Asas } from './sections/Asas';
+import { Forma } from './sections/Forma';
 import { Hero } from './sections/Hero';
 import { Nuvens } from './sections/Nuvens';
 
@@ -39,11 +40,13 @@ export default function App() {
 
         <Nuvens webgl={webgl} />
 
-        {/* Provisório: a seção 04 (Forma) entra na próxima etapa; o link "Continuar a queda" já aponta para cá. */}
-        <section className="ov-secao ov-em-obras" id="z-forma" aria-labelledby="forma-titulo">
+        <Forma webgl={webgl} />
+
+        {/* Provisório: a seção de atletas (8 000 m) entra na próxima etapa. */}
+        <section className="ov-secao ov-em-obras" id="z-atletas" aria-labelledby="atletas-titulo">
           <div className="grade ov-recuo">
-            <p className="ov-rotulo t-hud col-total"><b>04</b> 12 000 m · Forma</p>
-            <h2 className="t-h2 ov-em-obras__titulo col-total" id="forma-titulo">Próxima seção em construção.</h2>
+            <p className="ov-rotulo t-hud col-total"><b>07</b> 8 000 m · Atletas</p>
+            <h2 className="t-h2 ov-em-obras__titulo col-total" id="atletas-titulo">Próxima seção em construção.</h2>
           </div>
         </section>
       </main>

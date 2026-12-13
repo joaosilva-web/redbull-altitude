@@ -76,6 +76,7 @@ export default function Globo(props: Props) {
       <Canvas
         flat
         linear
+        legacy /* cores em hex sem conversão, como no design system (Three r149) */
         dpr={[1, 2]}
         frameloop={!visivel ? 'never' : reduzido() ? 'demand' : 'always'}
         gl={{ antialias: true, alpha: true }}

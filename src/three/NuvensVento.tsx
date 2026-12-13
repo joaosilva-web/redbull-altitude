@@ -180,6 +180,7 @@ export default function NuvensVento(props: OpcoesNuvens) {
     <Canvas
       flat
       linear
+      legacy /* cores em hex sem conversão, como no design system (Three r149) */
       dpr={dpr}
       frameloop={props.visivel === false ? 'never' : reduzido() ? 'demand' : 'always'}
       gl={{ antialias: false, alpha: true, premultipliedAlpha: true }}
