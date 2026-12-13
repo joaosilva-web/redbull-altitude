@@ -53,3 +53,94 @@
 .cartao-atleta.tem-foto:focus-visible .cartao-atleta__placa,
 .cartao-atleta.tem-foto.is-hover .cartao-atleta__placa { background-blend-mode: normal; }
 .anel-3d__item.is-frente .cartao-atleta.tem-foto .cartao-atleta__placa { background-blend-mode: normal; }
+
+/* ---------- Cartão de atleta com recorte (camadas em profundidade) ----------
+   placa de cor com retícula (0) · esporte em letra gigante (14px) · atleta recortado que sai pela borda de cima (36px) ·
+   sombra para o texto (44px) · esporte, número e nome (60px) · reflexo (70px). Nos cartões de lado o atleta fica em preto e
+   branco; no cartão da frente e no hover, ganha cor. */
+.cartao-atleta.tem-recorte { --corte: 22px; }
+.cartao-atleta.tem-recorte .cartao-atleta__placa {
+  background-image:
+    radial-gradient(ellipse 75% 50% at 50% 30%, color-mix(in srgb, var(--arte-a) 60%, #fff 22%), transparent 72%),
+    linear-gradient(170deg, var(--arte-a, #0B2A6F), var(--arte-b, #05070F) 88%);
+}
+.cartao-atleta.tem-recorte .cartao-atleta__placa::before {
+  content: ""; position: absolute; inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.2) 1px, transparent 1.6px);
+  background-size: 7px 7px;
+  -webkit-mask-image: linear-gradient(205deg, #000 0%, transparent 55%);
+  mask-image: linear-gradient(205deg, #000 0%, transparent 55%);
+}
+.cartao-atleta__fundo, .cartao-atleta__sombra, .cartao-atleta__brilho {
+  position: absolute; inset: 0; pointer-events: none;
+  clip-path: polygon(0 0, calc(100% - var(--corte, 22px)) 0, 100% var(--corte, 22px), 100% 100%, var(--corte, 22px) 100%, 0 calc(100% - var(--corte, 22px)));
+}
+.cartao-atleta__fundo { transform: translateZ(14px); overflow: hidden; }
+.cartao-atleta__fundo span {
+  position: absolute; top: 30px; right: 4px;
+  writing-mode: vertical-rl;
+  font-family: var(--fonte-display); font-weight: 900; font-stretch: 62%; font-size: 6.4rem; line-height: 0.8;
+  text-transform: uppercase; white-space: nowrap;
+  color: transparent; -webkit-text-stroke: 1.5px rgba(244, 246, 250, 0.3);
+  transition: -webkit-text-stroke-color var(--duracao-lenta) var(--curva-padrao);
+}
+.cartao-atleta:not(.tem-recorte) .cartao-atleta__fundo { display: none; }
+.cartao-atleta__recorte {
+  position: absolute; left: 0; bottom: 0; width: 100%; height: 120%;
+  object-fit: cover; object-position: 50% 100%;
+  transform: translateZ(36px);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, var(--corte) 100%, 0 calc(100% - var(--corte)));
+  filter: grayscale(1) contrast(1.06) brightness(0.88) drop-shadow(0 14px 22px rgba(5, 7, 15, 0.5));
+  transition: filter var(--duracao-lenta) var(--curva-padrao);
+  pointer-events: none;
+}
+.cartao-atleta__sombra { transform: translateZ(44px); background: linear-gradient(0deg, rgba(5, 7, 15, 0.94) 0%, rgba(5, 7, 15, 0.6) 26%, rgba(5, 7, 15, 0) 52%); }
+.cartao-atleta:not(.tem-recorte) .cartao-atleta__sombra { display: none; }
+.cartao-atleta__linha { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.cartao-atleta__numero { color: var(--cor-prata); }
+.cartao-atleta__numero b { color: var(--cor-acento); font-weight: 500; }
+.cartao-atleta.tem-recorte .cartao-atleta__info {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  transform: translateZ(60px);
+  padding: 0 18px 18px 22px; gap: 8px;
+}
+.cartao-atleta.tem-recorte .cartao-atleta__esporte {
+  justify-self: start; padding: 4px 8px 3px;
+  background: var(--cor-acento); color: var(--cor-noite, #05070F);
+}
+.cartao-atleta.tem-recorte .cartao-atleta__info strong { display: grid; gap: 2px; font-size: inherit; }
+.cartao-atleta__prenome {
+  font-family: var(--fonte-display); font-weight: 700; font-stretch: 85%; font-size: 1.05rem; line-height: 1;
+  text-transform: uppercase; letter-spacing: 0.04em; color: rgba(244, 246, 250, 0.82);
+}
+.cartao-atleta__destaque {
+  font-family: var(--fonte-display); font-weight: 900; font-stretch: 62%; font-size: 3rem; line-height: 0.82;
+  text-transform: uppercase; color: var(--cor-branco, #F4F6FA);
+}
+.cartao-atleta__perfil {
+  color: var(--cor-acento);
+  opacity: 0; transform: translateY(6px);
+  transition: opacity var(--duracao-base) var(--curva-padrao), transform var(--duracao-lenta) var(--curva-decolagem);
+}
+.cartao-atleta__brilho {
+  transform: translateZ(70px);
+  background: radial-gradient(circle at var(--gx) var(--gy), rgba(255, 255, 255, calc(var(--brilho) * 0.22)), transparent 55%);
+}
+/* estado ativo: cartão da frente do anel, hover e foco */
+.anel-3d__item.is-frente .cartao-atleta__recorte,
+.cartao-atleta:hover .cartao-atleta__recorte,
+.cartao-atleta:focus-visible .cartao-atleta__recorte,
+.cartao-atleta.is-hover .cartao-atleta__recorte { filter: drop-shadow(0 16px 24px rgba(5, 7, 15, 0.55)); }
+.anel-3d__item.is-frente .cartao-atleta__fundo span,
+.cartao-atleta:hover .cartao-atleta__fundo span { -webkit-text-stroke-color: rgba(255, 204, 0, 0.55); }
+.anel-3d__item.is-frente .cartao-atleta__perfil,
+.cartao-atleta:hover .cartao-atleta__perfil,
+.cartao-atleta:focus-visible .cartao-atleta__perfil { opacity: 1; transform: none; }
+.anel-3d .cartao-atleta__fundo, .anel-3d .cartao-atleta__recorte, .anel-3d .cartao-atleta__sombra,
+.anel-3d .cartao-atleta__brilho { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+@media (max-width: 860px) {
+  .cartao-atleta__destaque { font-size: 2.4rem; }
+  .cartao-atleta__fundo span { font-size: 5rem; }
+  .cartao-atleta.tem-recorte .cartao-atleta__info { padding: 0 14px 14px 18px; }
+}
+@media (prefers-reduced-motion: reduce) { .cartao-atleta__recorte, .cartao-atleta__perfil { transition: none; } }

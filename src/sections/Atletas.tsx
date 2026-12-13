@@ -17,7 +17,7 @@ export function Atletas() {
       <Anel3D
         rotulo="Atletas. Use as setas do teclado para girar."
         rotuloItem="Atleta"
-        itens={ATLETAS.map((a, i) => <CartaoAtleta key={i} atleta={a} numero={i + 1} />)}
+        itens={ATLETAS.map((a, i) => <CartaoAtleta key={i} atleta={a} numero={i + 1} total={ATLETAS.length} />)}
       />
     </section>
   );

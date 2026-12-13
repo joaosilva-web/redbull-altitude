@@ -75,6 +75,7 @@ src/
 - [x] 03 Nuvens: cirros em WebGL que derivam sozinhos, deslocam com o scroll e cedem ao cursor como vento (M3)
 - [x] Forma (12 000 → 9 000 m): seção fixada de 320vh; as partículas formam a asa, o sol e o número 39 (M4)
 - [x] Atletas (8 000 m): anel 3D de cartões que gira por arrasto, botões, teclado e scroll (M5), com inclinação (M6)
+  e cartões em camadas: atleta recortado (rembg) que sai pela borda, esporte gigante ao fundo, nome em dois pesos
 - [x] Telemetria (4 000 m): odômetros que rolam ao entrar na tela (M8), com os dados oficiais do Red Bull Stratos
 - [x] Eventos (1 000 m, zona sol): filtro por esporte e lista com prévia que segue o cursor (M12), com 8 eventos reais (páginas oficiais da Red Bull, conferidos em 13.12.2026)
 - [x] Produto (500 m): lata 3D com as artes oficiais, disco em parábola, setas, seletor de 10 edições e onda de cor (M13)
