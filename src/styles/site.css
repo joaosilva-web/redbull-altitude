@@ -42,3 +42,14 @@
 .lista-eventos__linha { grid-template-columns: 10rem minmax(0, 1fr) 9rem 9rem 24px; }
 .lista-eventos__nome { white-space: normal; text-wrap: balance; }
 @media (max-width: 860px) { .lista-eventos__linha { grid-template-columns: minmax(0, 1fr) 24px; } }
+
+/* Fotos dos atletas: a foto toma a cor do cartão (luminosidade sobre o degradê), o que unifica as fotos e disfarça a
+   baixa resolução; no hover/foco, ou no cartão da frente do anel, ela volta à cor natural. */
+.cartao-atleta.tem-foto .cartao-atleta__placa {
+  background-blend-mode: normal, normal, luminosity, normal;
+  --foto-pos: center 20%;
+}
+.cartao-atleta.tem-foto:hover .cartao-atleta__placa,
+.cartao-atleta.tem-foto:focus-visible .cartao-atleta__placa,
+.cartao-atleta.tem-foto.is-hover .cartao-atleta__placa { background-blend-mode: normal; }
+.anel-3d__item.is-frente .cartao-atleta.tem-foto .cartao-atleta__placa { background-blend-mode: normal; }
