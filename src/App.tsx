@@ -5,6 +5,7 @@ import { Rodape } from './components/Rodape';
 import { useMotorScroll } from './hooks/useMotorScroll';
 import { useReveal } from './hooks/useReveal';
 import { suportaWebGL } from './lib/movimento';
+import { Asas } from './sections/Asas';
 import { Hero } from './sections/Hero';
 
 /* As cenas 3D (Three.js + R3F) vêm num pacote separado, depois do texto. Sem WebGL, fica o céu em CSS. */
@@ -33,12 +34,13 @@ export default function App() {
       <main id="conteudo">
         <Hero rotaRef={rotaRef} pausado={globoPausado} aoPausar={() => setGloboPausado((p) => !p)} />
 
-        {/* Provisório: a seção 02 (Asas) entra na próxima etapa. Este bloco só dá espaço para o mergulho do globo
-            terminar e para o botão "Saltar" ter destino. */}
-        <section className="ov-secao ov-em-obras" id="z-asas" aria-labelledby="asas-titulo">
+        <Asas />
+
+        {/* Provisório: a seção 03 (Nuvens) entra na próxima etapa. Este bloco dá espaço para o globo terminar de sair. */}
+        <section className="ov-secao ov-em-obras" id="z-nuvens" aria-labelledby="nuvens-titulo">
           <div className="grade ov-recuo">
-            <p className="ov-rotulo t-hud col-total"><b>02</b> 30 000 m · Te dá asas</p>
-            <h2 className="t-h2 ov-em-obras__titulo col-total" id="asas-titulo">Próxima seção em construção.</h2>
+            <p className="ov-rotulo t-hud col-total"><b>03</b> 20 000 m · Nuvens</p>
+            <h2 className="t-h2 ov-em-obras__titulo col-total" id="nuvens-titulo">Próxima seção em construção.</h2>
           </div>
         </section>
       </main>

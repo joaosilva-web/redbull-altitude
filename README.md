@@ -47,9 +47,14 @@ src/
 
 - [x] Tokens, base e navegação (barra de missão, menu, trilho do altímetro, barra de altitude)
 - [x] Hero: contagem de salto, céu com estrelas, globo com mergulho até o horizonte
-- [ ] 02 Asas · 03 Nuvens · 04 Forma · 05 Atletas · 06 Telemetria · 07 Eventos · 08 Produto · 09 Pouso
+- [x] 02 Asas: palavra com o vídeo dentro (céu provisório até chegar o vídeo oficial) e botão de pausa
+- [ ] 03 Nuvens · 04 Forma · 05 Atletas · 06 Telemetria · 07 Eventos · 08 Produto · 09 Pouso
 
-A seção 02 hoje é um bloco provisório, só para o mergulho do globo terminar e o botão "Saltar" ter destino.
+A seção 03 hoje é um bloco provisório, só para dar espaço à saída do globo.
+
+## Deploy
+
+Vercel, ligado a este repositório: cada push em `main` publica em produção (https://redbull-altitude.vercel.app); outras branches geram prévias.
 
 ## Conteúdo provisório
 

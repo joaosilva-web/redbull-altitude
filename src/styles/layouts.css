@@ -87,6 +87,8 @@
 .ov-asas__palavra { grid-column: 1 / 10; }
 .ov-asas__lado { grid-column: 10 / 13; display: grid; gap: var(--espaco-4); padding-bottom: 2vw; }
 .ov-asas__play { display: flex; align-items: center; gap: var(--espaco-3); }
+/* o texto passa sobre o brilho do horizonte do globo: sombra suave para manter a leitura */
+.ov-asas__lado { text-shadow: 0 2px 24px rgba(5, 7, 15, .75); }
 @media (max-width: 860px) { .ov-asas__palavra, .ov-asas__lado { grid-column: 1 / -1; } }
 
 /* ---------- Nuvens: parallax em camadas ---------- */
