@@ -7,6 +7,7 @@ import { useReveal } from './hooks/useReveal';
 import { suportaWebGL } from './lib/movimento';
 import { Asas } from './sections/Asas';
 import { Atletas } from './sections/Atletas';
+import { Eventos } from './sections/Eventos';
 import { Forma } from './sections/Forma';
 import { Hero } from './sections/Hero';
 import { Nuvens } from './sections/Nuvens';
@@ -48,11 +49,13 @@ export default function App() {
 
         <Telemetria />
 
-        {/* Provisório: a seção de eventos (1 000 m, zona sol) entra na próxima etapa. */}
-        <section className="ov-secao ov-em-obras" id="z-eventos" aria-labelledby="eventos-titulo">
+        <Eventos />
+
+        {/* Provisório: a seção de produto (500 m, zona sol) entra na próxima etapa. */}
+        <section className="ov-secao ov-em-obras zona-sol" id="z-produto" aria-labelledby="produto-titulo">
           <div className="grade ov-recuo">
-            <p className="ov-rotulo t-hud col-total">1 000 m · Eventos</p>
-            <h2 className="t-h2 ov-em-obras__titulo col-total" id="eventos-titulo">Próxima seção em construção.</h2>
+            <p className="ov-rotulo t-hud col-total">500 m · Produto</p>
+            <h2 className="t-h2 ov-em-obras__titulo col-total" id="produto-titulo">Próxima seção em construção.</h2>
           </div>
         </section>
       </main>

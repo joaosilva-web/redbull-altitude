@@ -36,8 +36,8 @@ src/
   hooks/useMotorScroll.ts motor de scroll: cor do céu (M1), tipografia que estica (M2), altímetro, HUD, barra de missão
   hooks/useReveal.ts      entradas no scroll (M11)
   components/             Navegacao (barra de missão, menu cápsula M10, trilho e barra de altitude), Contagem (M9), Rodape,
-                          Anel3D (M5), CartaoAtleta (M6), Odometro (M8)
-  sections/               Hero, Asas, Nuvens, Forma, Atletas, Telemetria
+                          Anel3D (M5), CartaoAtleta (M6), Odometro (M8), SeletorEsporte, ListaEventos (M12)
+  sections/               Hero, Asas, Nuvens, Forma, Atletas, Telemetria, Eventos
   three/Estrelas.tsx      M1: estrelas que esticam com a velocidade
   three/globo.ts          M14: globo pontilhado com arcos e mergulho (núcleo em Three.js)
   three/Globo.tsx         M14 no React: camada fixa, mergulho ligado ao scroll do hero, saída
@@ -55,9 +55,10 @@ src/
 - [x] Forma (12 000 → 9 000 m): seção fixada de 320vh; as partículas formam a asa, o sol e o número 39 (M4)
 - [x] Atletas (8 000 m): anel 3D de cartões que gira por arrasto, botões, teclado e scroll (M5), com inclinação (M6)
 - [x] Telemetria (4 000 m): odômetros que rolam ao entrar na tela (M8), com os dados oficiais do Red Bull Stratos
-- [ ] Eventos · Produto · Pouso
+- [x] Eventos (1 000 m, zona sol): filtro por esporte e lista com prévia que segue o cursor (M12), com eventos provisórios
+- [ ] Produto · Pouso
 
-A seção de eventos hoje é um bloco provisório. Nomes e fotos dos atletas ficam em `src/data/atletas.ts`
+A seção de produto hoje é um bloco provisório. A agenda fica em `src/data/eventos.ts`. Nomes e fotos dos atletas ficam em `src/data/atletas.ts`
 (placeholders: troque pelos dados oficiais, com direito de imagem). A cor do céu acompanha o progresso da página inteira: enquanto o site
 não tem todas as seções, ela clareia mais cedo do que vai clarear no fim.
 
@@ -67,4 +68,4 @@ Vercel, ligado a este repositório: cada push em `main` publica em produção (h
 
 ## Conteúdo provisório
 
-Cidades dos arcos do globo, links sociais e o crédito do rodapé são exemplos: troque pelos dados oficiais.
+Cidades dos arcos do globo, atletas, eventos, links sociais e o crédito do rodapé são exemplos: troque pelos dados oficiais.
