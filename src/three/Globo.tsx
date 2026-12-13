@@ -17,6 +17,8 @@ type Props = {
 };
 
 const estreito = () => innerWidth < 861;
+/** a entrada no globo dura 1,2 tela de scroll depois do mergulho; a camada some no último terço */
+const ENTRADA = 1.2;
 
 function Cena({ heroId, rotaRef, pausado, pontos }: Props) {
   const { gl, invalidate } = useThree();
@@ -28,6 +30,7 @@ function Cena({ heroId, rotaRef, pausado, pontos }: Props) {
       raio: (w, h) => (w < 861 ? Math.min(w * 0.33, h * 0.15) : Math.min(h * 0.56, w * 0.36)),
       centro: (w, h) => (w < 861 ? { x: w * 0.5, y: h * 0.41 } : { x: w * 0.35, y: h * 0.9 }),
       progresso: () => { const el = hero(); return el ? limitar(scrollY / (el.offsetHeight * 0.95), 0, 1) : 0; },
+      entrada: () => { const el = hero(); return el ? limitar((scrollY - el.offsetHeight * 0.95) / (innerHeight * ENTRADA), 0, 1) : 0; },
       aoArco: (de, para) => { if (rotaRef?.current) rotaRef.current.textContent = `${de.nome} → ${para.nome}`; },
     });
   }, [heroId, rotaRef, pontos]);
@@ -56,12 +59,13 @@ export default function Globo(props: Props) {
   const [visivel, setVisivel] = useState(true);
   const [opacidade, setOpacidade] = useState(1);
 
-  /* Saída: depois do mergulho, o horizonte some enquanto a próxima seção entra. Escondido de vez, o laço para. */
+  /* Saída: depois do mergulho, a câmera entra no globo (ENTRADA) e a camada some no último terço dessa entrada.
+     Escondida de vez, o laço para. */
   useEffect(() => {
     const saida = () => {
       const hero = document.getElementById(props.heroId);
       if (!hero) return;
-      const f = limitar((scrollY - hero.offsetHeight * 1.1) / (innerHeight * 0.9), 0, 1);
+      const f = limitar((scrollY - hero.offsetHeight * 0.95 - innerHeight * ENTRADA * 0.66) / (innerHeight * ENTRADA * 0.34), 0, 1);
       setOpacidade(1 - f);
       setVisivel(f < 1);
     };

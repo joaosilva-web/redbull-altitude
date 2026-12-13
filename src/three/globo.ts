@@ -32,6 +32,8 @@ export type OpcoesGlobo = {
   raio?: (w: number, h: number) => number;
   centro?: (w: number, h: number) => { x: number; y: number };
   progresso?: () => number;
+  /** depois do mergulho (0 a 1): a câmera continua descendo, voa para dentro do campo de pontos e atravessa o chão */
+  entrada?: () => number;
   aoArco?: (de: Lugar, para: Lugar) => void;
 };
 
@@ -86,6 +88,7 @@ export function criarGlobo(opcoes: OpcoesGlobo = {}) {
   const raiz = new THREE.Group(), grupo = new THREE.Group(); raiz.add(grupo);
   const escalaPonto = { value: 600 }, tempo = { value: 0 }, maxPx = { value: 7 }, opacidadeArcos = { value: 1 }, opacidadePontos = { value: 1 };
   const misturaTerra = { value: 0 }, brilhoBorda = { value: 0.75 }, opacidadeCampo = { value: 0 };
+  const pertoMin = { value: 0.05 }; /* pontos mais perto que isso da câmera somem (texto legível); diminui na entrada */
   const naTerra = mascara();
   const descartaveis: { dispose(): void }[] = [];
   const guardar = <T extends { dispose(): void }>(x: T) => { descartaveis.push(x); return x; };
@@ -159,10 +162,10 @@ export function criarGlobo(opcoes: OpcoesGlobo = {}) {
     geoCampo.setAttribute('aDesloc', cAtD); geoCampo.setAttribute('aCalor', cAtC);
     const malhaCampo = new THREE.Points(geoCampo, guardar(new THREE.ShaderMaterial({
       transparent: true, depthWrite: false,
-      uniforms: { cor: { value: cor(o.corPonto) }, corToque: { value: cor(o.corToque) }, tamanho: { value: passo * GRAU * 0.45 }, escala: escalaPonto, tempo, maxPx, opacidade: opacidadeCampo },
-      vertexShader: 'attribute float aAcaso; attribute vec3 aDesloc; attribute float aCalor; attribute float aBorda; uniform float tamanho; uniform float escala; uniform float tempo; uniform float maxPx; uniform float opacidade; varying float vLuz; varying float vCalor;' +
+      uniforms: { cor: { value: cor(o.corPonto) }, corToque: { value: cor(o.corToque) }, tamanho: { value: passo * GRAU * 0.45 }, escala: escalaPonto, tempo, maxPx, opacidade: opacidadeCampo, pertoMin },
+      vertexShader: 'attribute float aAcaso; attribute vec3 aDesloc; attribute float aCalor; attribute float aBorda; uniform float tamanho; uniform float escala; uniform float tempo; uniform float maxPx; uniform float opacidade; uniform float pertoMin; varying float vLuz; varying float vCalor;' +
         'void main(){ vec4 mv = modelViewMatrix*vec4(position + aDesloc, 1.); float px = tamanho * escala / -mv.z;' +
-        ' float perto = smoothstep(.05, .2, length(mv.xyz)), sub = clamp(px * px / 2.5, .12, 1.);' +
+        ' float perto = smoothstep(pertoMin, pertoMin * 4., length(mv.xyz)), sub = clamp(px * px / 2.5, .12, 1.);' +
         ' float raso = smoothstep(.03, .14, dot(normalize(normalMatrix * position), normalize(-mv.xyz)));' +
         ' vCalor = aCalor; vLuz = opacidade * aBorda * raso * max(perto, min(1., aCalor * 2.)) * sub * (.75 + .25 * sin(tempo * 1.4 + aAcaso * 6.2832));' +
         ' gl_PointSize = clamp(px, 1., maxPx) * (1. + aCalor * .9); gl_Position = projectionMatrix*mv; }',
@@ -289,6 +292,8 @@ export function criarGlobo(opcoes: OpcoesGlobo = {}) {
   let rotY = -(o.lonInicial + 90) * GRAU, rotX = o.inclinacao, vel = 0, alvoTeclado = 0, arrastando = false, ux = 0, uy = 0;
   let anterior: number | null = null, pausado = false;
   const dirCam = new THREE.Vector3(), dirFim = new THREE.Vector3(), cimaFim = new THREE.Vector3(), alvoCam = new THREE.Vector3();
+  const giroEntrada = new THREE.Matrix4();
+  let entradaAtual = 0;
 
   /** Liga arrasto, teclado e toque a um canvas. Devolve a função que desliga. */
   function ligar(canvas: HTMLCanvasElement, pedirQuadro: () => void) {
@@ -372,11 +377,23 @@ export function criarGlobo(opcoes: OpcoesGlobo = {}) {
       /* Mergulho: a câmera desce (altitude em escala exponencial) e inclina até olhar o horizonte, que termina a
          o.mergulho.horizonte da altura, a partir do topo. */
       const e = suave(p), eGiro = suave((e - 0.3) / 0.7);
-      const dB = 1 + o.mergulho.altitude, mergulhoAlt = (dA - 1) * Math.pow((dB - 1) / (dA - 1), e);
+      const dB = 1 + o.mergulho.altitude;
       const queda = Math.acos(1 / dB), ndcY = 1 - 2 * o.mergulho.horizonte, theta = queda + Math.atan(ndcY * meio);
-      dirCam.set(0, 0, -1).lerp(dirFim.set(0, Math.cos(theta), -Math.sin(theta)), eGiro).normalize();
+      /* Entrada (depois do mergulho): a câmera continua descendo até perto do chão (altitude ×0,17), avança para o
+         norte por dentro do campo de pontos (0,07 rad) e inclina para baixo (+0,55 rad). Os pontos mais próximos
+         crescem e somem ao passar pela câmera; no fim, a camada inteira se apaga (Globo.tsx). */
+      const ent = suave(opcoes.entrada ? opcoes.entrada() : 0);
+      const mergulhoAlt = (dA - 1) * Math.pow((dB - 1) / (dA - 1), e) * Math.pow(0.17, ent);
+      const thetaE = theta + 0.55 * ent;
+      dirCam.set(0, 0, -1).lerp(dirFim.set(0, Math.cos(thetaE), -Math.sin(thetaE)), eGiro).normalize();
       camera.up.set(0, 1, 0).lerp(cimaFim.set(0, 0, 1), eGiro).normalize();
       camera.position.set(0, 0, 1 + mergulhoAlt);
+      if (ent > 0) {
+        giroEntrada.makeRotationX(-0.07 * ent); /* gira em torno do centro da Terra: leva a câmera para o norte */
+        camera.position.applyMatrix4(giroEntrada); dirCam.applyMatrix4(giroEntrada); camera.up.applyMatrix4(giroEntrada);
+      }
+      entradaAtual = ent;
+      pertoMin.value = 0.05 * Math.pow(0.03, ent); /* na entrada a câmera chega perto do chão: os pontos só somem ao passar por ela */
       camera.lookAt(alvoCam.copy(camera.position).add(dirCam));
       camera.setViewOffset(w, h, (w / 2 - c.x) * (1 - e), (h / 2 - c.y) * (1 - e), w, h);
       opacidadeArcos.value = 1 - suave(e / 0.55);
@@ -391,7 +408,7 @@ export function criarGlobo(opcoes: OpcoesGlobo = {}) {
       camera.setViewOffset(w, h, w / 2 - c.x, h / 2 - c.y, w, h);
     }
     camAtm.value.copy(camera.position);
-    maxPx.value = 7 * q.dpr;
+    maxPx.value = (7 + 34 * entradaAtual) * q.dpr; /* na entrada, os pontos perto da câmera podem crescer bastante */
     escalaPonto.value = (h * q.dpr) / (2 * Math.tan((camera.fov * GRAU) / 2));
     if (o.toque) {
       camera.updateMatrixWorld(); raiz.updateMatrixWorld();
