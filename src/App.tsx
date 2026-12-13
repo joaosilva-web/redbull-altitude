@@ -10,6 +10,7 @@ import { Atletas } from './sections/Atletas';
 import { Forma } from './sections/Forma';
 import { Hero } from './sections/Hero';
 import { Nuvens } from './sections/Nuvens';
+import { Telemetria } from './sections/Telemetria';
 
 /* As cenas 3D (Three.js + R3F) vêm num pacote separado, depois do texto. Sem WebGL, fica o céu em CSS. */
 const EstrelasCanvas = lazy(() => import('./three/Estrelas'));
@@ -45,11 +46,13 @@ export default function App() {
 
         <Atletas />
 
-        {/* Provisório: a seção de telemetria (4 000 m) entra na próxima etapa. */}
-        <section className="ov-secao ov-em-obras" id="z-telemetria" aria-labelledby="telemetria-titulo">
+        <Telemetria />
+
+        {/* Provisório: a seção de eventos (1 000 m, zona sol) entra na próxima etapa. */}
+        <section className="ov-secao ov-em-obras" id="z-eventos" aria-labelledby="eventos-titulo">
           <div className="grade ov-recuo">
-            <p className="ov-rotulo t-hud col-total"><b>08</b> 4 000 m · Telemetria</p>
-            <h2 className="t-h2 ov-em-obras__titulo col-total" id="telemetria-titulo">Próxima seção em construção.</h2>
+            <p className="ov-rotulo t-hud col-total">1 000 m · Eventos</p>
+            <h2 className="t-h2 ov-em-obras__titulo col-total" id="eventos-titulo">Próxima seção em construção.</h2>
           </div>
         </section>
       </main>
