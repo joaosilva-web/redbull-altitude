@@ -3,9 +3,6 @@
 /* R3F envolve o canvas num div: ele precisa ocupar a camada inteira */
 .ceu > div, .ov-globo > div { width: 100%; height: 100%; }
 
-/* Provisório: bloco da seção 02 enquanto ela não é construída */
-.ov-em-obras { min-height: 120vh; }
-.ov-em-obras__titulo { color: var(--cor-texto-suave); }
 
 /* Telemetria: linha da fonte dos dados, pequena e com leitura confortável */
 .ov-telemetria__fonte { max-width: 44ch; line-height: 1.6; text-transform: none; letter-spacing: 0.02em; }
@@ -15,3 +12,6 @@
 
 /* Produto: contêiner das ondas de cor (o React não mexe nele) */
 .ov-produto__ondas { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+
+/* Pouso: nota de que o formulário não envia nada (site conceito) */
+.ov-pouso__nota { color: var(--cor-texto-suave); text-transform: none; letter-spacing: 0.02em; }

@@ -37,7 +37,7 @@ src/
   hooks/useReveal.ts      entradas no scroll (M11)
   components/             Navegacao (barra de missão, menu cápsula M10, trilho e barra de altitude), Contagem (M9), Rodape,
                           Anel3D (M5), CartaoAtleta (M6), Odometro (M8), SeletorEsporte, ListaEventos (M12), Lata3D (M13)
-  sections/               Hero, Asas, Nuvens, Forma, Atletas, Telemetria, Eventos, Produto
+  sections/               as dez seções, do Hero (39 000 m) ao Pouso (0 m)
   three/Estrelas.tsx      M1: estrelas que esticam com a velocidade
   three/globo.ts          M14: globo pontilhado com arcos e mergulho (núcleo em Three.js)
   three/Globo.tsx         M14 no React: camada fixa, mergulho ligado ao scroll do hero, saída
@@ -59,12 +59,12 @@ src/
 - [x] Telemetria (4 000 m): odômetros que rolam ao entrar na tela (M8), com os dados oficiais do Red Bull Stratos
 - [x] Eventos (1 000 m, zona sol): filtro por esporte e lista com prévia que segue o cursor (M12), com eventos provisórios
 - [x] Produto (500 m): lata 3D com as artes oficiais, disco em parábola, setas, seletor de 10 edições e onda de cor (M13)
-- [ ] Pouso
+- [x] Pouso (0 m, zona impacto): palavra mega, inscrição com validação acessível e a linha do chão
 
-O pouso hoje é um bloco provisório. A agenda fica em `src/data/eventos.ts`; as edições da lata em `src/data/rotulos.ts`
-(artes em `public/img/rotulos/`). Nomes e fotos dos atletas ficam em `src/data/atletas.ts`
-(placeholders: troque pelos dados oficiais, com direito de imagem). A cor do céu acompanha o progresso da página inteira: enquanto o site
-não tem todas as seções, ela clareia mais cedo do que vai clarear no fim.
+O formulário valida o e-mail, mas não envia nem guarda nada (e diz isso na tela): é um conceito. A agenda fica em
+`src/data/eventos.ts`; os atletas em `src/data/atletas.ts`; as edições da lata em `src/data/rotulos.ts` (artes em
+`public/img/rotulos/`). Nomes e fotos dos atletas ficam em `src/data/atletas.ts`
+(placeholders: troque pelos dados oficiais, com direito de imagem). 
 
 ## Deploy
 

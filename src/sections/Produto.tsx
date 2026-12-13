@@ -10,11 +10,9 @@ const Lata3D = lazy(() => import('../components/Lata3D'));
    ganha a cor da edição numa onda que nasce do círculo atrás da lata, no mesmo tempo e curva. */
 export function Produto({ webgl }: { webgl: boolean }) {
   const secao = useRef<HTMLElement>(null);
-  const seletor = useRef<HTMLDivElement>(null);
-  const [montado, setMontado] = useState(false);
+  const [seletor, setSeletor] = useState<HTMLDivElement | null>(null); /* a lata desenha o seletor aqui, quando ele existe */
 
   useEffect(() => {
-    setMontado(true); /* o seletor de edições é desenhado depois que a coluna de texto existe */
     const el = secao.current; if (!el) return;
     const ajustar = () => reajustarCor(el);
     addEventListener('resize', ajustar);
@@ -34,9 +32,9 @@ export function Produto({ webgl }: { webgl: boolean }) {
       <div className="grade ov-recuo">
         <div className="ov-produto__palco">
           <span className="ov-produto__disco" aria-hidden="true" data-onda-origem />
-          {webgl && montado && (
+          {webgl && seletor && (
             <Suspense fallback={null}>
-              <Lata3D inicial="summer-morango" progresso={progresso} aoTrocar={aoTrocar} seletorRef={seletor} />
+              <Lata3D inicial="summer-morango" progresso={progresso} aoTrocar={aoTrocar} seletor={seletor} />
             </Suspense>
           )}
         </div>
@@ -47,7 +45,7 @@ export function Produto({ webgl }: { webgl: boolean }) {
             Cada edição com a sua cor. Ela dá uma volta enquanto você desce; arraste para girar à mão. As setas trocam de
             edição: a lata sai em parábola, a próxima chega pelo outro lado e o fundo muda junto.
           </p>
-          <div className="lata-edicoes" ref={seletor} data-reveal data-ordem="2" role="group" aria-label="Edições" />
+          <div className="lata-edicoes" ref={setSeletor} data-reveal data-ordem="2" role="group" aria-label="Edições" />
         </div>
       </div>
     </section>

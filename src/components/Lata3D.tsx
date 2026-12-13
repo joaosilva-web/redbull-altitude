@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, type CSSProperties, type RefObject } from 'react';
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
 import { createPortal } from 'react-dom';
 import { ROTULOS, type Rotulo } from '../data/rotulos';
 import { criarLata, type Lata } from '../three/lata';
@@ -11,7 +11,7 @@ type Props = {
   progresso: () => number;
   aoTrocar: (r: Rotulo, inicial: boolean) => void;
   /** onde o seletor de edições é desenhado (fica na coluna de texto) */
-  seletorRef: RefObject<HTMLDivElement | null>;
+  seletor: HTMLElement | null;
 };
 
 const CHAVES = Object.keys(ROTULOS);
@@ -21,7 +21,7 @@ const nomeBotao = (k: string) => {
   return repetido ? `${d.nome} · ${d.sabor.split(' ')[0]}` : d.nome;
 };
 
-export default function Lata3D({ inicial, progresso, aoTrocar, seletorRef }: Props) {
+export default function Lata3D({ inicial, progresso, aoTrocar, seletor }: Props) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const lata = useRef<Lata | null>(null);
   const atual = useRef<string | null>(null);
@@ -56,7 +56,6 @@ export default function Lata3D({ inicial, progresso, aoTrocar, seletorRef }: Pro
     return () => { l.descartar(); lata.current = null; atual.current = null; };
   }, [inicial, usar]);
 
-  const seletor = seletorRef.current;
   const d = ativa ? ROTULOS[ativa] : null;
   return (
     <>
