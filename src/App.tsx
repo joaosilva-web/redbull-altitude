@@ -7,6 +7,7 @@ import { useReveal } from './hooks/useReveal';
 import { suportaWebGL } from './lib/movimento';
 import { Asas } from './sections/Asas';
 import { Hero } from './sections/Hero';
+import { Nuvens } from './sections/Nuvens';
 
 /* As cenas 3D (Three.js + R3F) vêm num pacote separado, depois do texto. Sem WebGL, fica o céu em CSS. */
 const EstrelasCanvas = lazy(() => import('./three/Estrelas'));
@@ -36,11 +37,13 @@ export default function App() {
 
         <Asas />
 
-        {/* Provisório: a seção 03 (Nuvens) entra na próxima etapa. Este bloco dá espaço para o globo terminar de sair. */}
-        <section className="ov-secao ov-em-obras" id="z-nuvens" aria-labelledby="nuvens-titulo">
+        <Nuvens webgl={webgl} />
+
+        {/* Provisório: a seção 04 (Forma) entra na próxima etapa; o link "Continuar a queda" já aponta para cá. */}
+        <section className="ov-secao ov-em-obras" id="z-forma" aria-labelledby="forma-titulo">
           <div className="grade ov-recuo">
-            <p className="ov-rotulo t-hud col-total"><b>03</b> 20 000 m · Nuvens</p>
-            <h2 className="t-h2 ov-em-obras__titulo col-total" id="nuvens-titulo">Próxima seção em construção.</h2>
+            <p className="ov-rotulo t-hud col-total"><b>04</b> 12 000 m · Forma</p>
+            <h2 className="t-h2 ov-em-obras__titulo col-total" id="forma-titulo">Próxima seção em construção.</h2>
           </div>
         </section>
       </main>

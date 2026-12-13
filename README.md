@@ -36,10 +36,11 @@ src/
   hooks/useMotorScroll.ts motor de scroll: cor do céu (M1), tipografia que estica (M2), altímetro, HUD, barra de missão
   hooks/useReveal.ts      entradas no scroll (M11)
   components/             Navegacao (barra de missão, menu cápsula M10, trilho e barra de altitude), Contagem (M9), Rodape
-  sections/Hero.tsx       39 000 m · Estratosfera
+  sections/               Hero (39 000 m), Asas (30 000 m), Nuvens (20 000 m)
   three/Estrelas.tsx      M1: estrelas que esticam com a velocidade
   three/globo.ts          M14: globo pontilhado com arcos e mergulho (núcleo em Three.js)
   three/Globo.tsx         M14 no React: camada fixa, mergulho ligado ao scroll do hero, saída
+  three/NuvensVento.tsx   M3: cirros com vento do cursor (shader de tela cheia, campo do vento em ping-pong)
   data/                   seções, menu e a máscara dos continentes (Natural Earth, domínio público)
 ```
 
@@ -48,9 +49,10 @@ src/
 - [x] Tokens, base e navegação (barra de missão, menu, trilho do altímetro, barra de altitude)
 - [x] Hero: contagem de salto, céu com estrelas, globo com mergulho até o horizonte
 - [x] 02 Asas: palavra com o vídeo dentro (céu provisório até chegar o vídeo oficial) e botão de pausa
-- [ ] 03 Nuvens · 04 Forma · 05 Atletas · 06 Telemetria · 07 Eventos · 08 Produto · 09 Pouso
+- [x] 03 Nuvens: cirros em WebGL que derivam sozinhos, deslocam com o scroll e cedem ao cursor como vento (M3)
+- [ ] 04 Forma · 05 Atletas · 06 Telemetria · 07 Eventos · 08 Produto · 09 Pouso
 
-A seção 03 hoje é um bloco provisório, só para dar espaço à saída do globo.
+A seção 04 hoje é um bloco provisório: o link "Continuar a queda" já aponta para ela.
 
 ## Deploy
 
