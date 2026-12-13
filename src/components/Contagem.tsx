@@ -37,7 +37,7 @@ export function Contagem() {
   return (
     <div className={'contagem' + (concluida ? ' is-concluida' : '')} aria-hidden="true">
       <span className="contagem__numero" ref={num}>3</span>
-      <div className="contagem__rodape t-hud"><span>Altitude de salto · 39 000 m</span><span>Conceito não oficial</span></div>
+      <div className="contagem__rodape t-hud"><span>Borda da cápsula · 38 969 m</span><span>Conceito não oficial</span></div>
     </div>
   );
 }

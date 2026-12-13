@@ -8,9 +8,8 @@ export function Rodape() {
           <span className="selo-conceito">Conceito não oficial · não afiliado à Red Bull · campanha Dia N</span>
         </div>
         <nav className="ov-rodape__links" aria-label="Rodapé">
-          <a className="link-trajetoria" href="#z-estratosfera">Voltar à estratosfera</a>
-          {/* placeholder: crédito e link do autor do conceito */}
-          <a className="link-trajetoria" href="#z-estratosfera">Conceito por Nome do estúdio</a>
+          <a className="link-trajetoria" href="#z-estratosfera">Subir de novo</a>
+          <a className="link-trajetoria" href="https://www.walabs.com.br" target="_blank" rel="noopener">Conceito por Wa Labs</a>
         </nav>
       </div>
     </footer>

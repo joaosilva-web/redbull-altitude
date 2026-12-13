@@ -7,9 +7,9 @@ const Particulas = lazy(() => import('../three/Particulas'));
    número), um por terço da seção. Começo, meio e saída previsíveis; a rolagem nunca é sequestrada. No passo do sol,
    o logo oficial aparece no canto. Celular: cena em cima, só o passo atual embaixo, 1 800 partículas. */
 const PASSOS = [
-  { hud: '04 · 12 000 m', titulo: 'Asas', texto: 'A promessa da marca vira forma, partícula por partícula.' },
-  { hud: '05 · 10 000 m', titulo: 'O sol', texto: 'O disco amarelo do logo, montado em 3D.' },
-  { hud: '06 · 9 000 m', titulo: '39 km', texto: 'A altitude do salto vira número.' },
+  { hud: '04 · 12 000 m', titulo: 'Asas', texto: 'Você abre os braços e o corpo vira asa. É assim que se controla uma queda.' },
+  { hud: '05 · 10 000 m', titulo: 'O sol', texto: 'O sol bate de frente e acende tudo de amarelo, o mesmo disco que você conhece do logo.' },
+  { hud: '06 · 9 000 m', titulo: '39 km', texto: 'Olhe para cima: trinta e nove quilômetros de céu ficaram para trás.' },
 ];
 
 export function Forma({ webgl }: { webgl: boolean }) {
@@ -38,7 +38,7 @@ export function Forma({ webgl }: { webgl: boolean }) {
 
   return (
     <section className="ov-forma" id="z-forma" ref={secao} data-passo={passo} aria-labelledby="forma-titulo">
-      <h2 className="sr-only" id="forma-titulo">Forma: asa, sol e altitude</h2>
+      <h2 className="sr-only" id="forma-titulo">Em queda: o corpo vira asa, o sol aparece, o céu fica para trás</h2>
       <div className="ov-forma__fixo">
         <ol className="ov-forma__passos ov-recuo">
           {PASSOS.map((p, i) => (

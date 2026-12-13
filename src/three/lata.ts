@@ -219,7 +219,7 @@ export function criarLata(canvas: HTMLCanvasElement, opcoes: OpcoesLata = {}) {
   const tempo = () => (performance.now() - tBase) / 1000;
   const angulo = () => {
     if (!opcoes.progresso) return 0;
-    const p = opcoes.progresso();
+    const p = opcoes.progresso() - 0.5; /* com a seção no meio da tela, o logo fica de frente */
     return edicao.arco >= 0.99 ? p * Math.PI * 2 : Math.sin(p * Math.PI * 2) * 0.28;
   };
   const ajustar = (w: number, h: number) => {
@@ -282,7 +282,7 @@ export function criarLata(canvas: HTMLCanvasElement, opcoes: OpcoesLata = {}) {
   canvas.addEventListener('pointerup', cima); canvas.addEventListener('pointerleave', sair);
   canvas.addEventListener('keydown', teclado);
 
-  const aplicarImagem = (img: HTMLImageElement, d: Rotulo, alvoMat?: THREE.MeshPhysicalMaterial) => {
+  const aplicarImagem = (img: HTMLImageElement, d: Rotulo, alvoMat?: THREE.MeshPhysicalMaterial, deFrente = false) => {
     let mat = alvoMat;
     if (!mat) { concluirDisco(); mat = vagas[ativa].mat; }
     let metalMapa = (mat.userData.metalMapa as THREE.Texture | null) || null;
@@ -313,7 +313,12 @@ export function criarLata(canvas: HTMLCanvasElement, opcoes: OpcoesLata = {}) {
     mat.roughness = d.tipo === 'planificado' ? 0.34 : 0.42;
     mat.needsUpdate = true;
     edicao = { arco: d.arco };
-    alvoTecla = Math.round(alvoTecla / (Math.PI * 2)) * Math.PI * 2;
+    if (deFrente) {
+      /* troca pelo disco: a lata nova chega com o logo de frente (o giro total vai para a volta inteira mais próxima);
+         depois disso, o scroll continua girando a lata normalmente */
+      const base = angulo() + arrasto;
+      alvoTecla = Math.round((base + tecla) / (Math.PI * 2)) * Math.PI * 2 - base;
+    } else alvoTecla = Math.round(alvoTecla / (Math.PI * 2)) * Math.PI * 2; /* primeira lata: logo de frente com a seção no meio da tela */
     quadroUnico(); iniciar();
   };
 
@@ -323,7 +328,7 @@ export function criarLata(canvas: HTMLCanvasElement, opcoes: OpcoesLata = {}) {
     if (direcao && !reduzido() && vagas[ativa].mat.map) {
       concluirDisco();
       const nova = 1 - ativa, dir = direcao > 0 ? 1 : -1;
-      aplicarImagem(img, d, vagas[nova].mat);
+      aplicarImagem(img, d, vagas[nova].mat, true);
       posicionarVaga(vagas[nova], dir); vagas[nova].v.visible = true;
       animDisco = { dir, t0: performance.now(), nova };
       iniciar();

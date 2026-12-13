@@ -10,8 +10,8 @@ export function Atletas() {
       <div className="grade ov-recuo ov-atletas__topo">
         <h2 className="t-display ov-atletas__titulo" id="atletas-titulo" data-reveal><span className="tipo-velocidade">Atletas</span></h2>
         <div className="ov-atletas__lado">
-          <p className="ov-rotulo t-hud" data-reveal><b>07</b> 8 000 m</p>
-          <p className="t-corpo" data-reveal data-ordem="1">Gire o anel: arraste, use as setas ou só role a página. Cada placa é um atleta.</p>
+          <p className="ov-rotulo t-hud" data-reveal><b>07</b> 8 000 m · Companhia</p>
+          <p className="t-corpo" data-reveal data-ordem="1">Você não é o único no ar. Pilotos, mergulhadores, surfistas e skatistas também vivem de gravidade. Gire o anel e conheça quem cai junto.</p>
         </div>
       </div>
       <Anel3D

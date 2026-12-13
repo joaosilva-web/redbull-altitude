@@ -39,9 +39,10 @@ export function Nuvens({ webgl }: { webgl: boolean }) {
           <span className="tipo-velocidade">Atravesse<br />as nuvens</span>
         </h2>
         <div className="ov-nuvens__texto">
-          <p className="ov-rotulo t-hud" data-reveal><b>03</b> 20 000 m</p>
+          <p className="ov-rotulo t-hud" data-reveal><b>03</b> 20 000 m · O frio</p>
           <p className="t-lead" data-reveal data-ordem="1">
-            Nuvens altas e finas, levadas pelo vento. Passe o cursor: elas cedem como ao vento e voltam ao lugar.
+            A 18 mil metros, o ar chega a 70 graus negativos. Os cirros passam rasgados ao seu lado, finos como fumaça. Passe o
+            cursor: eles abrem caminho para você.
           </p>
           <div className="ov-nuvens__acoes" data-reveal data-ordem="2">
             <a className="link-trajetoria" href="#z-forma">Continuar a queda</a>

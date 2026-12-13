@@ -21,8 +21,9 @@ export function Pouso() {
       <div className="grade ov-recuo">
         <p className="t-mega ov-pouso__mega" aria-hidden="true"><span className="tipo-velocidade">Pouso</span></p>
         <div className="ov-pouso__texto">
-          <p className="ov-rotulo t-hud" data-reveal><b>10</b> 0 m · Impacto</p>
-          <h2 className="t-h2" id="pouso-titulo" data-reveal>O próximo salto começa na sua caixa de entrada.</h2>
+          <p className="ov-rotulo t-hud" data-reveal><b>11</b> 0 m · Pés no chão</p>
+          <h2 className="t-h2" id="pouso-titulo" data-reveal>Você chegou. Por enquanto.</h2>
+          <p className="t-corpo" data-reveal data-ordem="1">No salto de verdade, do balão saindo do chão até os pés de volta nele, foram 2 horas e 47 minutos. Em queda livre, só 4 minutos e 20 segundos. O próximo salto começa na sua caixa de entrada.</p>
         </div>
         <form className="ov-pouso__form" noValidate onSubmit={enviar}>
           <div className={'campo-orbita' + (estado.tipo === 'erro' ? ' is-erro' : estado.tipo === 'sucesso' ? ' is-sucesso' : '')}>
@@ -39,7 +40,7 @@ export function Pouso() {
                 onInput={() => estado.tipo !== 'neutro' && setEstado({ tipo: 'neutro', msg: '' })}
               />
               <button type="submit" className="botao-ignicao">
-                Entrar na lista
+                Quero subir de novo
                 <span className="seta" aria-hidden="true">
                   <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="2.2"><path d="M4 14 14 4M6 4h8v8" /></svg>
                   <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="2.2"><path d="M4 14 14 4M6 4h8v8" /></svg>

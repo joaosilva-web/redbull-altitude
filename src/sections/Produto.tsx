@@ -39,11 +39,11 @@ export function Produto({ webgl }: { webgl: boolean }) {
           )}
         </div>
         <div className="ov-produto__texto">
-          <p className="ov-rotulo t-hud" data-reveal><b>09</b> 500 m · Combustível</p>
-          <h2 className="t-h1" id="produto-titulo" data-reveal>A lata, em 3D, gira com a queda.</h2>
+          <p className="ov-rotulo t-hud" data-reveal><b>10</b> 500 m · Combustível</p>
+          <h2 className="t-h1" id="produto-titulo" data-reveal>Toda queda começa antes do salto.</h2>
           <p className="t-corpo" data-reveal data-ordem="1">
-            Cada edição com a sua cor. Ela dá uma volta enquanto você desce; arraste para girar à mão. As setas trocam de
-            edição: a lata sai em parábola, a próxima chega pelo outro lado e o fundo muda junto.
+            Começa numa lata gelada, antes de alguém ter coragem de abrir a porta. Escolha a sua: ela gira enquanto você
+            desce, e cada sabor pinta o céu com a própria cor.
           </p>
           <div className="lata-edicoes" ref={setSeletor} data-reveal data-ordem="2" role="group" aria-label="Edições" />
         </div>

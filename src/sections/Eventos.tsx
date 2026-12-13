@@ -13,8 +13,9 @@ export function Eventos() {
     <section className="ov-secao ov-eventos zona-sol" id="z-eventos" aria-labelledby="eventos-titulo">
       <div className="grade ov-recuo ov-eventos__topo">
         <div className="ov-eventos__titulo">
-          <p className="ov-rotulo t-hud" data-reveal><b>08</b> 1 000 m · O sol aparece</p>
+          <p className="ov-rotulo t-hud" data-reveal><b>09</b> 1 000 m · O chão ganha cor</p>
           <h2 className="t-display" id="eventos-titulo" data-reveal><span className="tipo-velocidade">Eventos</span></h2>
+          <p className="t-corpo ov-eventos__lead" data-reveal data-ordem="1">Daqui já dá para ver onde a ação acontece. Escolha onde pousar.</p>
         </div>
         <SeletorEsporte
           className="ov-eventos__filtro"

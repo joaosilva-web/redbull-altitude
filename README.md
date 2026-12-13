@@ -4,6 +4,25 @@ Site conceito **não oficial**, feito para a campanha "Dia N fazendo sites para 
 
 **Conceito:** o site se rola como um salto da estratosfera. O topo é noite e estrelas, com a Terra em pontos; cada scroll é queda livre, e o céu clareia até o pouso.
 
+## A história
+
+O visitante é quem salta. Cada seção é um momento da queda, contado em segunda pessoa, com os números reais da missão
+Red Bull Stratos (2012) como pano de fundo:
+
+| Altitude | Momento |
+|---|---|
+| 38 969 m | A porta da cápsula abre: a Terra inteira embaixo dos seus pés |
+| 30 000 m | Os primeiros segundos: ninguém nasce com asas (34 s até a velocidade do som) |
+| 20 000 m | O frio: a 18 mil metros o ar chega a −70 °C; os cirros abrem caminho |
+| 12 000 → 9 000 m | O corpo vira asa, o sol aparece, 39 km de céu ficam para trás |
+| 8 000 m | Companhia: outros atletas também vivem de gravidade |
+| 4 000 m | Não é ficção: os números do salto real |
+| 1 000 m | O chão ganha cor: escolha onde pousar |
+| 500 m | Toda queda começa antes do salto: a lata |
+| 0 m | Pés no chão. Por enquanto. |
+
+Fontes dos números: "Red Bull Stratos: The Vital Statistics" (redbull.com) e os recordes homologados pela FAI.
+
 ## Rodar
 
 ```bash

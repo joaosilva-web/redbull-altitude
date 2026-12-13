@@ -15,3 +15,6 @@
 
 /* Pouso: nota de que o formulário não envia nada (site conceito) */
 .ov-pouso__nota { color: var(--cor-texto-suave); text-transform: none; letter-spacing: 0.02em; }
+
+/* Eventos: frase de abertura sob o título */
+.ov-eventos__lead { max-width: 40ch; margin-top: var(--espaco-3); }

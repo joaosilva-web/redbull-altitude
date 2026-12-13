@@ -9,7 +9,7 @@ export function Asas() {
   return (
     <section className="ov-secao ov-asas" id="z-asas" aria-labelledby="asas-titulo">
       <div className="grade ov-recuo">
-        <p className="ov-rotulo t-hud col-total" data-reveal><b>02</b> 30 000 m · Te dá asas</p>
+        <p className="ov-rotulo t-hud col-total" data-reveal><b>02</b> 30 000 m · Os primeiros segundos</p>
         <p
           className="video-tipografia ov-asas__palavra"
           aria-hidden="true"
@@ -18,16 +18,17 @@ export function Asas() {
           Asas
         </p>
         <div className="ov-asas__lado">
-          <h2 className="t-h2" id="asas-titulo" data-reveal>Red Bull te dá asas.</h2>
+          <h2 className="t-h2" id="asas-titulo" data-reveal>Ninguém nasce com asas.</h2>
           <p className="t-corpo t-suave" data-reveal data-ordem="1">
-            O vídeo de ação oficial roda dentro da palavra. Por enquanto, um céu provisório ocupa o lugar do vídeo.
+            Sem motor, sem asa, só o corpo apontado para baixo. No salto de verdade, bastaram 34 segundos para passar a
+            velocidade do som. É aqui que a gente descobre o que te dá asas.
           </p>
           <div className="ov-asas__play" data-reveal data-ordem="2">
             <button
               type="button"
               className="botao-icone"
               aria-pressed={pausado}
-              aria-label={pausado ? 'Reproduzir vídeo' : 'Pausar vídeo'}
+              aria-label={pausado ? 'Retomar o céu da palavra' : 'Pausar o céu da palavra'}
               onClick={() => setPausado((p) => !p)}
             >
               {pausado ? (
@@ -36,7 +37,7 @@ export function Asas() {
                 <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><rect x="5" y="4" width="3" height="12" /><rect x="12" y="4" width="3" height="12" /></svg>
               )}
             </button>
-            <span className="t-hud">{pausado ? 'Reproduzir' : 'Pausar'} · vídeo (provisório)</span>
+            <span className="t-hud">{pausado ? 'Retomar' : 'Pausar'} o céu</span>
           </div>
         </div>
       </div>
