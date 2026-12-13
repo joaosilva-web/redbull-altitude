@@ -35,8 +35,9 @@ src/
   lib/movimento.ts        estado do salto (velocidade, progresso), movimento reduzido, utilitários
   hooks/useMotorScroll.ts motor de scroll: cor do céu (M1), tipografia que estica (M2), altímetro, HUD, barra de missão
   hooks/useReveal.ts      entradas no scroll (M11)
-  components/             Navegacao (barra de missão, menu cápsula M10, trilho e barra de altitude), Contagem (M9), Rodape
-  sections/               Hero (39 000 m), Asas (30 000 m), Nuvens (20 000 m), Forma (12 000 m)
+  components/             Navegacao (barra de missão, menu cápsula M10, trilho e barra de altitude), Contagem (M9), Rodape,
+                          Anel3D (M5), CartaoAtleta (M6)
+  sections/               Hero, Asas, Nuvens, Forma, Atletas
   three/Estrelas.tsx      M1: estrelas que esticam com a velocidade
   three/globo.ts          M14: globo pontilhado com arcos e mergulho (núcleo em Three.js)
   three/Globo.tsx         M14 no React: camada fixa, mergulho ligado ao scroll do hero, saída
@@ -52,9 +53,11 @@ src/
 - [x] 02 Asas: palavra com o vídeo dentro (céu provisório até chegar o vídeo oficial) e botão de pausa
 - [x] 03 Nuvens: cirros em WebGL que derivam sozinhos, deslocam com o scroll e cedem ao cursor como vento (M3)
 - [x] Forma (12 000 → 9 000 m): seção fixada de 320vh; as partículas formam a asa, o sol e o número 39 (M4)
-- [ ] Atletas · Telemetria · Eventos · Produto · Pouso
+- [x] Atletas (8 000 m): anel 3D de cartões que gira por arrasto, botões, teclado e scroll (M5), com inclinação (M6)
+- [ ] Telemetria · Eventos · Produto · Pouso
 
-A seção de atletas hoje é um bloco provisório. A cor do céu acompanha o progresso da página inteira: enquanto o site
+A seção de telemetria hoje é um bloco provisório. Nomes e fotos dos atletas ficam em `src/data/atletas.ts`
+(placeholders: troque pelos dados oficiais, com direito de imagem). A cor do céu acompanha o progresso da página inteira: enquanto o site
 não tem todas as seções, ela clareia mais cedo do que vai clarear no fim.
 
 ## Deploy
