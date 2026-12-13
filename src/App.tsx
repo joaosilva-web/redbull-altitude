@@ -6,6 +6,7 @@ import { useMotorScroll } from './hooks/useMotorScroll';
 import { useReveal } from './hooks/useReveal';
 import { suportaWebGL } from './lib/movimento';
 import { Asas } from './sections/Asas';
+import { Atletas } from './sections/Atletas';
 import { Forma } from './sections/Forma';
 import { Hero } from './sections/Hero';
 import { Nuvens } from './sections/Nuvens';
@@ -42,11 +43,13 @@ export default function App() {
 
         <Forma webgl={webgl} />
 
-        {/* Provisório: a seção de atletas (8 000 m) entra na próxima etapa. */}
-        <section className="ov-secao ov-em-obras" id="z-atletas" aria-labelledby="atletas-titulo">
+        <Atletas />
+
+        {/* Provisório: a seção de telemetria (4 000 m) entra na próxima etapa. */}
+        <section className="ov-secao ov-em-obras" id="z-telemetria" aria-labelledby="telemetria-titulo">
           <div className="grade ov-recuo">
-            <p className="ov-rotulo t-hud col-total"><b>07</b> 8 000 m · Atletas</p>
-            <h2 className="t-h2 ov-em-obras__titulo col-total" id="atletas-titulo">Próxima seção em construção.</h2>
+            <p className="ov-rotulo t-hud col-total"><b>08</b> 4 000 m · Telemetria</p>
+            <h2 className="t-h2 ov-em-obras__titulo col-total" id="telemetria-titulo">Próxima seção em construção.</h2>
           </div>
         </section>
       </main>

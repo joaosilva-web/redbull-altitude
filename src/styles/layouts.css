@@ -186,3 +186,5 @@ html[data-motion="reduced"] .ov-hero__dica i { animation: none; }
 
 /* recuo do trilho do altímetro: o conteúdo começa depois da leitura de altitude */
 @media (min-width: 861px) { .ov .ov-recuo, .ov .ov-hero__topo { padding-left: calc(var(--layout-margem) + var(--layout-trilho) + var(--espaco-5)); } .ov .ov-hero__topo { padding-left: calc(var(--layout-trilho) + var(--espaco-5)); } }
+/* o contador do anel fica fora do trilho do altímetro, alinhado com o texto recuado */
+@media (min-width: 861px) { .ov .anel-3d__contador { left: calc(var(--layout-margem) + var(--layout-trilho) + var(--espaco-5)); } }

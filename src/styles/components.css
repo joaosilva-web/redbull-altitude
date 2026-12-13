@@ -406,6 +406,8 @@ a.logo-marca:focus-visible, .logo-marca.is-focus { outline: 2px solid var(--cor-
   cursor: grab;
   user-select: none;
 }
+/* os cartões são links: sem isto o navegador começa a arrastar o link e o arrasto do anel é cancelado */
+.anel-3d a, .anel-3d img { -webkit-user-drag: none; user-drag: none; }
 .anel-3d.is-arrastando { cursor: grabbing; }
 .anel-3d__cena { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateZ(var(--inclinacao)); }
 .anel-3d__eixo {
