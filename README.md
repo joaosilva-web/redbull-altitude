@@ -54,7 +54,7 @@ src/
 - [x] 03 Nuvens: cirros em WebGL que derivam sozinhos, deslocam com o scroll e cedem ao cursor como vento (M3)
 - [x] Forma (12 000 → 9 000 m): seção fixada de 320vh; as partículas formam a asa, o sol e o número 39 (M4)
 - [x] Atletas (8 000 m): anel 3D de cartões que gira por arrasto, botões, teclado e scroll (M5), com inclinação (M6)
-- [x] Telemetria (4 000 m): odômetros que rolam ao entrar na tela (M8), com valores provisórios
+- [x] Telemetria (4 000 m): odômetros que rolam ao entrar na tela (M8), com os dados oficiais do Red Bull Stratos
 - [ ] Eventos · Produto · Pouso
 
 A seção de eventos hoje é um bloco provisório. Nomes e fotos dos atletas ficam em `src/data/atletas.ts`
@@ -67,4 +67,4 @@ Vercel, ligado a este repositório: cada push em `main` publica em produção (h
 
 ## Conteúdo provisório
 
-Cidades dos arcos do globo, números da telemetria, links sociais e o crédito do rodapé são exemplos: troque pelos dados oficiais.
+Cidades dos arcos do globo, links sociais e o crédito do rodapé são exemplos: troque pelos dados oficiais.

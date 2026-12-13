@@ -6,3 +6,6 @@
 /* Provisório: bloco da seção 02 enquanto ela não é construída */
 .ov-em-obras { min-height: 120vh; }
 .ov-em-obras__titulo { color: var(--cor-texto-suave); }
+
+/* Telemetria: linha da fonte dos dados, pequena e com leitura confortável */
+.ov-telemetria__fonte { max-width: 44ch; line-height: 1.6; text-transform: none; letter-spacing: 0.02em; }
