@@ -1,0 +1,56 @@
+# Red Bull Altitude
+
+Site conceito **não oficial**, feito para a campanha "Dia N fazendo sites para marcas famosas sem elas pedirem, até alguma me notar". Não é afiliado à Red Bull. O logo e as artes das latas são arquivos oficiais fornecidos pelo autor do projeto e não foram redesenhados.
+
+**Conceito:** o site se rola como um salto da estratosfera. O topo é noite e estrelas, com a Terra em pontos; cada scroll é queda livre, e o céu clareia até o pouso.
+
+## Rodar
+
+```bash
+npm install
+npm run dev       # desenvolvimento
+npm run build     # checa os tipos e gera dist/
+npm run preview   # serve o build
+```
+
+`?movimento=reduzido` na URL força o modo de movimento reduzido (o site também respeita `prefers-reduced-motion`).
+
+## Stack
+
+Vite + React 19 + TypeScript, Three.js 0.187 com `@react-three/fiber` 9. As cenas 3D carregam num pacote separado, depois do texto.
+
+## Design system
+
+Tudo segue o **Red Bull Altitude Design System** (pacote separado): tokens, componentes, fichas de movimento (M1 a M14) e layouts.
+
+- `src/styles/tokens.css`, `base.css`, `components.css`, `motion.css`, `layouts.css`: copiados do design system, sem alteração. `tokens.json` é a fonte dos tokens.
+- `src/styles/site.css`: só ajustes do site.
+- Componente ou comportamento que não existe no design system entra primeiro nele, depois aqui.
+
+## Estrutura
+
+```
+src/
+  App.tsx                 monta a página: céu, globo, navegação, seções e rodapé
+  lib/movimento.ts        estado do salto (velocidade, progresso), movimento reduzido, utilitários
+  hooks/useMotorScroll.ts motor de scroll: cor do céu (M1), tipografia que estica (M2), altímetro, HUD, barra de missão
+  hooks/useReveal.ts      entradas no scroll (M11)
+  components/             Navegacao (barra de missão, menu cápsula M10, trilho e barra de altitude), Contagem (M9), Rodape
+  sections/Hero.tsx       39 000 m · Estratosfera
+  three/Estrelas.tsx      M1: estrelas que esticam com a velocidade
+  three/globo.ts          M14: globo pontilhado com arcos e mergulho (núcleo em Three.js)
+  three/Globo.tsx         M14 no React: camada fixa, mergulho ligado ao scroll do hero, saída
+  data/                   seções, menu e a máscara dos continentes (Natural Earth, domínio público)
+```
+
+## Andamento
+
+- [x] Tokens, base e navegação (barra de missão, menu, trilho do altímetro, barra de altitude)
+- [x] Hero: contagem de salto, céu com estrelas, globo com mergulho até o horizonte
+- [ ] 02 Asas · 03 Nuvens · 04 Forma · 05 Atletas · 06 Telemetria · 07 Eventos · 08 Produto · 09 Pouso
+
+A seção 02 hoje é um bloco provisório, só para o mergulho do globo terminar e o botão "Saltar" ter destino.
+
+## Conteúdo provisório
+
+Cidades dos arcos do globo, links sociais e o crédito do rodapé são exemplos: troque pelos dados oficiais.

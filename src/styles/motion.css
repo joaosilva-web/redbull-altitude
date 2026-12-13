@@ -1,0 +1,74 @@
+/* Movimento do sistema Altitude. Conteúdo só é escondido sob html.js; movimento reduzido mostra o estado final. */
+
+/* M11 Rastro de velocidade: entrada padrão no scroll. O elemento chega esticado na vertical, como se viesse caindo. */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(70px) scaleY(1.18) skewY(2deg);
+  transform-origin: 50% 0;
+  transition: opacity var(--duracao-lenta) var(--curva-padrao), transform var(--duracao-narrativa) var(--curva-decolagem);
+  transition-delay: calc(var(--ordem, 0) * var(--sequencia-passo));
+}
+.js [data-reveal].is-visible { opacity: 1; transform: none; }
+
+/* variante por linhas: cada linha sobe de dentro de uma máscara */
+.js [data-reveal="linhas"] { opacity: 1; transform: none; }
+.linha-mascara { display: block; overflow: hidden; padding-bottom: 0.04em; margin-bottom: -0.04em; }
+.linha-mascara > span { display: block; transition: transform var(--duracao-narrativa) var(--curva-decolagem); transition-delay: calc(var(--l, 0) * 80ms); }
+.js [data-reveal="linhas"] .linha-mascara > span { transform: translateY(105%) skewY(5deg); }
+.js [data-reveal="linhas"].is-visible .linha-mascara > span { transform: none; }
+
+/* M2 Tipografia de velocidade: --v (0 a 1) vem do JS a partir da velocidade do scroll */
+.tipo-velocidade {
+  --v: 0;
+  display: inline-block;
+  font-stretch: calc(62% + 63% * var(--v));
+  transform: skewX(calc(var(--v) * -12deg));
+  transform-origin: 0 100%;
+  will-change: transform;
+}
+
+/* M3 Banco de nuvens com vento (nuvens.js): o palco fica preso na tela enquanto a seção rola; o texto passa por cima. */
+.nuvens { position: relative; }
+[data-nuvens] canvas { width: 100%; height: 100%; display: block; }
+
+/* M6 Inclinação com reflexo: sem ponteiro fino, fica parado */
+@media (hover: none) { [data-tilt] { --rx: 0deg !important; --ry: 0deg !important; } }
+
+/* Demonstrações do catálogo (botão Repetir) */
+.demo-rastro { display: inline-block; }
+.demo-rastro.is-playing { animation: rastro var(--duracao-narrativa) var(--curva-decolagem) both; }
+@keyframes rastro { from { opacity: 0; transform: translateY(70px) scaleY(1.18) skewY(2deg); transform-origin: 50% 0; } to { opacity: 1; transform: none; } }
+
+.demo-ignicao.is-playing::after { animation: varredura 1400ms var(--curva-decolagem) both; }
+@keyframes varredura { 0% { background-position: 100% 0; } 45%, 70% { background-position: 0 0; } 100% { background-position: 100% 0; } }
+
+.demo-velocidade.is-playing { animation: velocidade 1600ms var(--curva-padrao) both; }
+@keyframes velocidade {
+  0% { font-stretch: 62%; transform: skewX(0); }
+  35% { font-stretch: 125%; transform: skewX(-12deg); }
+  100% { font-stretch: 62%; transform: skewX(0); }
+}
+
+/* Movimento reduzido: preferência do sistema e botão do catálogo. */
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal], .js [data-reveal="linhas"] .linha-mascara > span { opacity: 1; transform: none; transition: none; }
+  .tipo-velocidade { --v: 0 !important; transform: none; }
+  .video-tipografia { animation: none; }
+  *, *::before, *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
+html[data-motion="reduced"] [data-reveal], html[data-motion="reduced"] [data-reveal="linhas"] .linha-mascara > span { opacity: 1; transform: none; transition: none; }
+html[data-motion="reduced"] .tipo-velocidade { --v: 0 !important; transform: none; }
+html[data-motion="reduced"] .video-tipografia { animation: none; }
+html[data-motion="reduced"] *, html[data-motion="reduced"] *::before, html[data-motion="reduced"] *::after {
+  animation-duration: 1ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 1ms !important;
+  transition-delay: 0s !important;
+  scroll-behavior: auto !important;
+}

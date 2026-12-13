@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Red Bull Altitude · conceito não oficial</title>
+    <meta name="description" content="Um site que se rola como um salto da estratosfera. Conceito não oficial, não afiliado à Red Bull." />
+    <meta name="theme-color" content="#05070F" />
+    <script>
+      /* Conteúdo só é escondido para animar quando há JavaScript; ?movimento=reduzido força o modo reduzido (testes). */
+      document.documentElement.classList.add('js');
+      if (location.search.indexOf('movimento=reduzido') > -1) document.documentElement.dataset.motion = 'reduced';
+    </script>
+  </head>
+  <body class="ov">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

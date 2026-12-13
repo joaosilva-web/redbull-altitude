@@ -1,0 +1,8 @@
+/* Ajustes do site sobre o design system (o que não é padrão documentado do sistema). */
+
+/* R3F envolve o canvas num div: ele precisa ocupar a camada inteira */
+.ceu > div, .ov-globo > div { width: 100%; height: 100%; }
+
+/* Provisório: bloco da seção 02 enquanto ela não é construída */
+.ov-em-obras { min-height: 120vh; }
+.ov-em-obras__titulo { color: var(--cor-texto-suave); }

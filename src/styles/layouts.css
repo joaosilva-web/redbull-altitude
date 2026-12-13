@@ -1,0 +1,186 @@
+/* Layouts e zonas de altitude do sistema Altitude. Vai para o site: cada classe .ov-* é um padrão de seção documentado em docs/visual.md. */
+
+/* ---------- Zonas: recontextualizam os tokens, e os componentes se adaptam sozinhos ---------- */
+.zona-sol {
+  --cor-texto: var(--cor-estratosfera);
+  --cor-texto-suave: rgba(5, 7, 15, 0.74);
+  --cor-acento: var(--cor-estratosfera);
+  --cor-sobre-acento: var(--cor-sol);
+  --cor-impacto: var(--cor-ignicao);
+  --cor-borda: rgba(5, 7, 15, 0.18);
+  --cor-borda-forte: rgba(5, 7, 15, 0.55);
+  --cor-foco: var(--cor-estratosfera);
+  background: var(--cor-sol);
+  color: var(--cor-texto);
+}
+.zona-impacto {
+  --cor-texto: var(--cor-branco);
+  --cor-texto-suave: var(--cor-branco);
+  --cor-acento: var(--cor-sol);
+  --cor-sobre-acento: var(--cor-estratosfera);
+  --cor-impacto: var(--cor-estratosfera);
+  --cor-sobre-impacto: var(--cor-sol);
+  --cor-borda: rgba(244, 246, 250, 0.3);
+  --cor-borda-forte: rgba(244, 246, 250, 0.7);
+  --cor-foco: var(--cor-branco);
+  background: var(--cor-ignicao);
+  color: var(--cor-texto);
+}
+
+/* ---------- Céu: fundo fixo com as estrelas 3D; a cor muda com a altitude ---------- */
+.ceu { position: fixed; inset: 0; z-index: -1; background: var(--cor-estratosfera); }
+.ceu canvas { width: 100%; height: 100%; }
+.ceu::after {
+  content: ""; position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 70% 30%, transparent 30%, rgba(5, 7, 15, 0.55) 100%);
+}
+
+.ov main, .ov footer { position: relative; }
+.ov-secao { position: relative; padding-block: var(--espaco-8); }
+.ov-rotulo { display: flex; gap: var(--espaco-3); align-items: center; color: var(--cor-texto-suave); }
+.ov-rotulo b { color: var(--cor-acento); font-weight: 500; }
+
+/* ---------- Hero: estratosfera ---------- */
+.ov-hero {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: auto 1fr auto auto;
+  column-gap: var(--layout-calha);
+  padding: calc(var(--layout-barra) + var(--espaco-5)) var(--layout-margem) 0;
+  overflow: hidden;
+}
+.ov-globo { position: fixed; inset: 0; z-index: -1; transition: opacity 200ms linear; }
+.ov-globo canvas { width: 100%; height: 100%; display: block; cursor: grab; transition: filter var(--duracao-base); }
+.ov-globo canvas:hover { filter: brightness(1.12); }
+.ov-globo canvas:active { cursor: grabbing; }
+.ov-globo canvas:focus-visible { outline: 2px solid var(--cor-foco); outline-offset: -6px; }
+/* o hero deixa o arrasto passar para o globo atrás; links e botões continuam clicáveis */
+.ov main { pointer-events: none; }
+.ov main > * { pointer-events: auto; }
+.ov main > .ov-hero { pointer-events: none; }
+.ov-hero__hud { pointer-events: auto; }
+.ov-hero__texto, .ov-hero__topo, .ov-hero__rota, .ov-hero__dica, .ov-hero__mega { pointer-events: none; }
+.ov-hero__texto a, .ov-hero__topo *, .ov-hero__rota button { pointer-events: auto; }
+.ov-hero__rota { grid-column: 1 / 7; grid-row: 2; align-self: start; display: flex; align-items: center; gap: var(--espaco-3); margin-top: var(--espaco-4); }
+.ov-hero__rota b { font-weight: 500; color: var(--cor-sol); }
+.ov-hero__pausa { width: 36px; height: 36px; }
+.ov-hero__pausa[aria-pressed="true"] svg rect { opacity: .45; }
+.ov-hero__topo { grid-column: 1 / 7; grid-row: 1; display: flex; flex-wrap: wrap; gap: var(--espaco-3); align-items: center; }
+.ov-hero__texto { grid-column: 8 / 13; grid-row: 2; align-self: center; display: grid; gap: var(--espaco-4); }
+.ov-hero__texto h1 { font-size: var(--tamanho-h2); font-stretch: 85%; }
+.ov-hero__hud { grid-column: 8 / 13; grid-row: 3; justify-self: start; margin-bottom: var(--espaco-4); }
+.ov-hero__mega { grid-column: 1 / -1; grid-row: 4; margin-left: -0.06em; margin-bottom: -0.11em; white-space: nowrap; }
+.ov-hero__dica { grid-column: 1 / 7; grid-row: 3; align-self: end; margin-bottom: var(--espaco-4); display: flex; align-items: center; gap: var(--espaco-3); color: var(--cor-texto-suave); }
+.ov-hero__dica i { width: 1px; height: 48px; background: linear-gradient(var(--cor-acento), transparent); transform-origin: top; animation: queda-dica 1.8s var(--curva-queda) infinite; }
+@keyframes queda-dica { 0% { transform: scaleY(0); } 60% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(1) translateY(30px); opacity: 0; } }
+@media (max-width: 860px) {
+  .ov-hero__topo, .ov-hero__texto, .ov-hero__hud, .ov-hero__dica, .ov-hero__rota { grid-column: 1 / -1; }
+  .ov-hero__texto { grid-row: 2; align-self: end; margin-bottom: var(--espaco-5); }
+  .ov-hero__dica { display: none; }
+  .ov-hero__hud { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--espaco-3); width: 100%; }
+}
+
+/* ---------- Asas: vídeo dentro da tipografia ---------- */
+.ov-asas .grade { align-items: end; }
+.ov-asas__palavra { grid-column: 1 / 10; }
+.ov-asas__lado { grid-column: 10 / 13; display: grid; gap: var(--espaco-4); padding-bottom: 2vw; }
+.ov-asas__play { display: flex; align-items: center; gap: var(--espaco-3); }
+@media (max-width: 860px) { .ov-asas__palavra, .ov-asas__lado { grid-column: 1 / -1; } }
+
+/* ---------- Nuvens: parallax em camadas ---------- */
+.ov-nuvens { min-height: 190vh; }
+/* O palco começa 40vh acima da seção e some em degradê nessa faixa: as nuvens entram sem borda reta. */
+.ov-nuvens__palco {
+  position: sticky; top: -40vh; height: 140vh; margin-top: -40vh; margin-bottom: -100vh; pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 28.6%, #000 86%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 28.6%, #000 86%, transparent 100%);
+}
+.ov-nuvens .grade { position: relative; z-index: 1; row-gap: var(--espaco-7); padding-block: 55vh 45vh; }
+.ov-nuvens__titulo, .ov-nuvens__texto { text-shadow: 0 2px 28px rgba(5, 7, 15, 0.6); }
+.ov-nuvens__acoes { display: flex; align-items: center; gap: var(--espaco-4); }
+.ov-nuvens__titulo { grid-column: 1 / 11; }
+.ov-nuvens__texto { grid-column: 7 / 12; display: grid; gap: var(--espaco-4); }
+@media (max-width: 860px) { .ov-nuvens__titulo, .ov-nuvens__texto { grid-column: 1 / -1; } }
+
+/* ---------- Forma: partículas fixadas enquanto a seção passa ---------- */
+.ov-forma { height: 320vh; }
+.ov-forma__fixo { position: sticky; top: 0; height: 100vh; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--layout-calha); padding-inline: var(--layout-margem); align-items: center; }
+.ov-forma__passos { grid-column: 1 / 5; list-style: none; margin: 0; padding: 0; display: grid; gap: var(--espaco-4); position: relative; z-index: 1; }
+.ov-forma__passos li { display: grid; gap: var(--espaco-2); padding-left: var(--espaco-4); border-left: 2px solid var(--cor-borda); transition: border-color var(--duracao-base), opacity var(--duracao-base); opacity: 0.45; }
+.ov-forma__passos li.is-ativo { border-color: var(--cor-acento); opacity: 1; }
+.ov-forma__passos h3 { font-size: clamp(2rem, 4vw, 3.5rem); font-stretch: 62%; font-weight: 900; }
+.ov-forma__cena { grid-column: 5 / 13; height: 80vh; position: relative; }
+.ov-forma__cena canvas { width: 100%; height: 100%; }
+.ov-forma__logo { position: absolute; right: 4%; bottom: 8%; opacity: 0; transform: translateY(16px); transition: opacity var(--duracao-lenta) var(--curva-padrao), transform var(--duracao-lenta) var(--curva-decolagem); }
+.ov-forma__logo img { height: 34px; }
+.ov-forma[data-passo="1"] .ov-forma__logo { opacity: 1; transform: none; }
+.sem-webgl { background: radial-gradient(circle at 60% 50%, var(--cor-sol) 0 18%, transparent 18.5%); }
+@media (max-width: 860px) {
+  .ov-forma__fixo { grid-template-rows: 1fr auto; align-items: end; padding-bottom: var(--espaco-6); }
+  .ov-forma__cena { grid-column: 1 / -1; grid-row: 1; height: 55vh; }
+  .ov-forma__passos { grid-column: 1 / -1; grid-row: 2; }
+  .ov-forma__passos li:not(.is-ativo) { display: none; }
+}
+
+/* ---------- Atletas ---------- */
+.ov-atletas__topo { align-items: end; }
+.ov-atletas__titulo { grid-column: 1 / 8; }
+.ov-atletas__lado { grid-column: 9 / 13; display: grid; gap: var(--espaco-3); }
+@media (max-width: 860px) { .ov-atletas__titulo, .ov-atletas__lado { grid-column: 1 / -1; } }
+
+/* ---------- Telemetria ---------- */
+.ov-telemetria .grade { align-items: end; }
+.ov-telemetria__principal { grid-column: 1 / 7; }
+.ov-telemetria__principal .telemetria__valor { font-size: clamp(6rem, 15vw, 15rem); }
+.ov-telemetria__lista { grid-column: 8 / 13; display: grid; gap: var(--espaco-5); }
+@media (max-width: 860px) { .ov-telemetria__principal, .ov-telemetria__lista { grid-column: 1 / -1; } }
+
+/* ---------- Eventos (zona sol) ---------- */
+.ov-eventos { padding-top: var(--espaco-7); }
+.ov-eventos__topo { align-items: end; margin-bottom: var(--espaco-5); }
+.ov-eventos__titulo { grid-column: 1 / 8; }
+.ov-eventos__filtro { grid-column: 8 / 13; justify-self: end; }
+@media (max-width: 860px) { .ov-eventos__titulo, .ov-eventos__filtro { grid-column: 1 / -1; justify-self: start; } }
+
+/* ---------- Produto (zona sol) ---------- */
+.ov-produto { overflow-x: clip; } /* o canvas da lata passa do palco; a seção corta nas bordas da tela */
+.ov-produto .grade { align-items: center; }
+.ov-produto__palco { grid-column: 1 / 6; position: relative; display: grid; place-items: center; min-height: 620px; }
+.ov-produto__palco .lata-3d { position: absolute; inset: 0 -14%; width: auto; } /* mais largo que o palco: a lata sai pelo disco até sumir */
+/* Laterais em degradê: a lata que sai pelo disco se apaga em vez de ser cortada na borda do canvas. */
+.ov-produto__palco .lata-3d canvas {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 15%, #000 85%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 15%, #000 85%, transparent 100%);
+}
+.ov-produto__disco { position: absolute; width: min(480px, 90%); aspect-ratio: 1; border-radius: 50%; border: 2px solid var(--cor-texto); transition: border-color var(--duracao-base); }
+/* Onda de cor (M13): a camada fica atrás do conteúdo e à frente do fundo da caixa */
+[data-onda-cor] { position: relative; isolation: isolate; }
+.onda-cor { position: absolute; inset: 0; z-index: 0; pointer-events: none; transition: clip-path 950ms var(--curva-decolagem); will-change: clip-path; }
+.ov-produto > .grade, .ds-produto-demo > .ov-produto__palco, .ds-stage--lata > :not(.onda-cor) { position: relative; z-index: 1; }
+.ds-stage--lata > .ov-produto__disco, .ds-stage--lata > .lata-3d { position: absolute; }
+.ov-produto__disco::before { content: ""; position: absolute; inset: 14%; border-radius: 50%; background: var(--cor-ignicao); }
+.ov-produto__texto { grid-column: 7 / 12; display: grid; gap: var(--espaco-4); }
+@media (max-width: 860px) { .ov-produto__palco, .ov-produto__texto { grid-column: 1 / -1; } .ov-produto__palco { min-height: 440px; } }
+
+/* ---------- Pouso (zona impacto) ---------- */
+.ov-pouso { padding-top: var(--espaco-7); padding-bottom: var(--espaco-6); overflow: hidden; }
+.ov-pouso__mega { grid-column: 1 / -1; margin-left: -0.05em; white-space: nowrap; }
+.ov-pouso__texto { grid-column: 1 / 6; display: grid; gap: var(--espaco-3); align-content: start; }
+.ov-pouso__form { grid-column: 7 / 13; display: grid; gap: var(--espaco-4); }
+.ov-pouso__chao { grid-column: 1 / -1; height: 2px; background: var(--cor-branco); margin-top: var(--espaco-5); }
+@media (max-width: 860px) { .ov-pouso__texto, .ov-pouso__form { grid-column: 1 / -1; } }
+
+/* ---------- Rodapé ---------- */
+.ov-rodape { background: var(--cor-estratosfera); padding: var(--espaco-6) 0 calc(var(--espaco-6) + 44px); }
+.ov-rodape .grade { align-items: end; }
+.ov-rodape__marca { grid-column: 1 / 7; display: grid; gap: var(--espaco-4); justify-items: start; }
+.ov-rodape__links { grid-column: 8 / 13; display: flex; flex-wrap: wrap; gap: var(--espaco-3) var(--espaco-5); justify-content: flex-end; }
+@media (max-width: 860px) { .ov-rodape__marca, .ov-rodape__links { grid-column: 1 / -1; justify-content: flex-start; } }
+
+@media (prefers-reduced-motion: reduce) { .ov-hero__dica i { animation: none; } }
+html[data-motion="reduced"] .ov-hero__dica i { animation: none; }
+
+/* recuo do trilho do altímetro: o conteúdo começa depois da leitura de altitude */
+@media (min-width: 861px) { .ov .ov-recuo, .ov .ov-hero__topo { padding-left: calc(var(--layout-margem) + var(--layout-trilho) + var(--espaco-5)); } .ov .ov-hero__topo { padding-left: calc(var(--layout-trilho) + var(--espaco-5)); } }
