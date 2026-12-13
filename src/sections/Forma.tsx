@@ -5,7 +5,7 @@ const Particulas = lazy(() => import('../three/Particulas'));
 
 /* 12 000 m · Forma (M4). A única seção fixada do site: 320vh com o palco preso na tela e três passos (asa, sol,
    número), um por terço da seção. Começo, meio e saída previsíveis; a rolagem nunca é sequestrada. No passo do sol,
-   o logo oficial aparece no canto. Celular: cena em cima, só o passo atual embaixo, 1 800 partículas. */
+   o logo oficial aparece no canto. Celular: cena em cima, só o passo atual embaixo, 2 600 partículas (6 000 no desktop). */
 const PASSOS = [
   { hud: '04 · 12 000 m', titulo: 'Asas', texto: 'Você abre os braços e o corpo vira asa. É assim que se controla uma queda.' },
   { hud: '05 · 10 000 m', titulo: 'O sol', texto: 'O sol bate de frente e acende tudo de amarelo, o mesmo disco que você conhece do logo.' },
@@ -34,7 +34,7 @@ export function Forma({ webgl }: { webgl: boolean }) {
     return () => { removeEventListener('scroll', verificar); removeEventListener('resize', verificar); io?.disconnect(); };
   }, []);
 
-  const quantidade = typeof innerWidth === 'number' && innerWidth < 700 ? 1800 : 3200;
+  const quantidade = typeof innerWidth === 'number' && innerWidth < 700 ? 2600 : 6000; /* celular: menos pontos */
 
   return (
     <section className="ov-forma" id="z-forma" ref={secao} data-passo={passo} aria-labelledby="forma-titulo">

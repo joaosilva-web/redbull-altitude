@@ -61,7 +61,7 @@ src/
   three/globo.ts          M14: globo pontilhado com arcos e mergulho (núcleo em Three.js)
   three/Globo.tsx         M14 no React: camada fixa, mergulho ligado ao scroll do hero, saída
   three/NuvensVento.tsx   M3: cirros com vento do cursor (shader de tela cheia, campo do vento em ping-pong)
-  three/Particulas.tsx    M4: partículas que formam a asa, o sol e o número
+  three/Particulas.tsx    M4: partículas com volume: asa de penas em arco, sol em esfera com coroa, 39 com espessura
   three/lata.ts           M13: lata slim de 250 ml em Three.js, com o disco em parábola (renderizador próprio)
   lib/ondaCor.ts          M13: onda de cor do fundo na troca de edição
   data/                   seções, menu e a máscara dos continentes (Natural Earth, domínio público)
