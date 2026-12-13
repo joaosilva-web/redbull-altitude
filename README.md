@@ -36,13 +36,15 @@ src/
   hooks/useMotorScroll.ts motor de scroll: cor do céu (M1), tipografia que estica (M2), altímetro, HUD, barra de missão
   hooks/useReveal.ts      entradas no scroll (M11)
   components/             Navegacao (barra de missão, menu cápsula M10, trilho e barra de altitude), Contagem (M9), Rodape,
-                          Anel3D (M5), CartaoAtleta (M6), Odometro (M8), SeletorEsporte, ListaEventos (M12)
-  sections/               Hero, Asas, Nuvens, Forma, Atletas, Telemetria, Eventos
+                          Anel3D (M5), CartaoAtleta (M6), Odometro (M8), SeletorEsporte, ListaEventos (M12), Lata3D (M13)
+  sections/               Hero, Asas, Nuvens, Forma, Atletas, Telemetria, Eventos, Produto
   three/Estrelas.tsx      M1: estrelas que esticam com a velocidade
   three/globo.ts          M14: globo pontilhado com arcos e mergulho (núcleo em Three.js)
   three/Globo.tsx         M14 no React: camada fixa, mergulho ligado ao scroll do hero, saída
   three/NuvensVento.tsx   M3: cirros com vento do cursor (shader de tela cheia, campo do vento em ping-pong)
   three/Particulas.tsx    M4: partículas que formam a asa, o sol e o número
+  three/lata.ts           M13: lata slim de 250 ml em Three.js, com o disco em parábola (renderizador próprio)
+  lib/ondaCor.ts          M13: onda de cor do fundo na troca de edição
   data/                   seções, menu e a máscara dos continentes (Natural Earth, domínio público)
 ```
 
@@ -56,9 +58,11 @@ src/
 - [x] Atletas (8 000 m): anel 3D de cartões que gira por arrasto, botões, teclado e scroll (M5), com inclinação (M6)
 - [x] Telemetria (4 000 m): odômetros que rolam ao entrar na tela (M8), com os dados oficiais do Red Bull Stratos
 - [x] Eventos (1 000 m, zona sol): filtro por esporte e lista com prévia que segue o cursor (M12), com eventos provisórios
-- [ ] Produto · Pouso
+- [x] Produto (500 m): lata 3D com as artes oficiais, disco em parábola, setas, seletor de 10 edições e onda de cor (M13)
+- [ ] Pouso
 
-A seção de produto hoje é um bloco provisório. A agenda fica em `src/data/eventos.ts`. Nomes e fotos dos atletas ficam em `src/data/atletas.ts`
+O pouso hoje é um bloco provisório. A agenda fica em `src/data/eventos.ts`; as edições da lata em `src/data/rotulos.ts`
+(artes em `public/img/rotulos/`). Nomes e fotos dos atletas ficam em `src/data/atletas.ts`
 (placeholders: troque pelos dados oficiais, com direito de imagem). A cor do céu acompanha o progresso da página inteira: enquanto o site
 não tem todas as seções, ela clareia mais cedo do que vai clarear no fim.
 

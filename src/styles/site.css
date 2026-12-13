@@ -12,3 +12,6 @@
 
 /* Eventos: a lista ocupa a largura da página, com a margem do layout (no desktop, o recuo do trilho na esquerda) */
 .ov-eventos__corpo { padding-inline: var(--layout-margem); }
+
+/* Produto: contêiner das ondas de cor (o React não mexe nele) */
+.ov-produto__ondas { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }

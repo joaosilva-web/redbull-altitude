@@ -11,6 +11,7 @@ import { Eventos } from './sections/Eventos';
 import { Forma } from './sections/Forma';
 import { Hero } from './sections/Hero';
 import { Nuvens } from './sections/Nuvens';
+import { Produto } from './sections/Produto';
 import { Telemetria } from './sections/Telemetria';
 
 /* As cenas 3D (Three.js + R3F) vêm num pacote separado, depois do texto. Sem WebGL, fica o céu em CSS. */
@@ -51,11 +52,13 @@ export default function App() {
 
         <Eventos />
 
-        {/* Provisório: a seção de produto (500 m, zona sol) entra na próxima etapa. */}
-        <section className="ov-secao ov-em-obras zona-sol" id="z-produto" aria-labelledby="produto-titulo">
+        <Produto webgl={webgl} />
+
+        {/* Provisório: o pouso (0 m, zona impacto) entra na próxima etapa. */}
+        <section className="ov-secao ov-em-obras zona-impacto" id="z-pouso" aria-labelledby="pouso-titulo">
           <div className="grade ov-recuo">
-            <p className="ov-rotulo t-hud col-total">500 m · Produto</p>
-            <h2 className="t-h2 ov-em-obras__titulo col-total" id="produto-titulo">Próxima seção em construção.</h2>
+            <p className="ov-rotulo t-hud col-total">0 m · Pouso</p>
+            <h2 className="t-h2 ov-em-obras__titulo col-total" id="pouso-titulo">Próxima seção em construção.</h2>
           </div>
         </section>
       </main>
