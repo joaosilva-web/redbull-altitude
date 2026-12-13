@@ -71,7 +71,7 @@ src/
 
 - [x] Tokens, base e navegação (barra de missão, menu, trilho do altímetro, barra de altitude)
 - [x] Hero: contagem de salto, céu com estrelas, globo com mergulho até o horizonte
-- [x] 02 Asas: palavra com o vídeo dentro (céu provisório até chegar o vídeo oficial) e botão de pausa
+- [x] 02 Asas: palavra com o vídeo dentro (recorte `<clipPath>` com o texto, contorno fino de luz), toca só com a seção na tela, botão de pausa
 - [x] 03 Nuvens: cirros em WebGL que derivam sozinhos, deslocam com o scroll e cedem ao cursor como vento (M3)
 - [x] Forma (12 000 → 9 000 m): seção fixada de 320vh; as partículas formam a asa, o sol e o número 39 (M4)
 - [x] Atletas (8 000 m): anel 3D de cartões que gira por arrasto, botões, teclado e scroll (M5), com inclinação (M6)
@@ -92,3 +92,7 @@ Vercel, ligado a este repositório: cada push em `main` publica em produção (h
 ## Conteúdo provisório
 
 Cidades dos arcos do globo, atletas, eventos, links sociais e o crédito do rodapé são exemplos: troque pelos dados oficiais.
+
+Vídeo da seção Asas (`public/video/asas.mp4`, capa `asas-capa.jpg`): montagem de produto da página oficial do Red Bull
+Energy Drink (redbull.com/br-pt), recomprimida sem som (1280 px, H.264). Material da Red Bull, usado só neste conceito
+não oficial; fora dele, precisa de autorização.

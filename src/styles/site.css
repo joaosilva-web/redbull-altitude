@@ -18,3 +18,18 @@
 
 /* Eventos: frase de abertura sob o título */
 .ov-eventos__lead { max-width: 40ch; margin-top: var(--espaco-3); }
+
+/* 02 Asas: vídeo recortado pela palavra (a palavra real fica no fluxo e dá o tamanho) */
+.ov-asas__palavra { position: relative; }
+.ov-asas__base { display: inline-block; width: 0; height: 0; vertical-align: baseline; }
+.ov-asas__video { position: absolute; object-fit: cover; pointer-events: none; filter: brightness(1.12) saturate(1.08); }
+.ov-asas__recorte { position: absolute; width: 0; height: 0; overflow: visible; pointer-events: none; }
+.ov-asas__contorno { fill: none; stroke: rgba(205, 225, 255, .5); stroke-width: 1.25px; }
+.video-tipografia.is-com-video { background: none; animation: none; }
+
+/* O R3F liga pointer-events no próprio wrapper e no canvas; o palco das nuvens sobe 40vh sobre a seção Asas e
+   bloqueava o botão de pausa. As nuvens reagem ao cursor pela janela (pointermove), então o canvas não precisa de cliques. */
+.ov-nuvens__palco * { pointer-events: none !important; }
+/* A margem negativa do palco colapsa com a da seção, que também sobe 40vh: ela deixa passar os cliques, o conteúdo não. */
+.ov main > .ov-nuvens { pointer-events: none; }
+.ov main > .ov-nuvens .grade { pointer-events: auto; }
